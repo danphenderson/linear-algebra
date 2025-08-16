@@ -1,0 +1,669 @@
+\documentclass[10pt]{article}
+
+\input{./preamble.tex}
+
+% ----------------- Document TITLE
+% -----------------------------------------------------------------
+% ------------------
+\title{Finite Dimensional Linear Algebra}
+\author{Daniel Henderson}
+\date{\today}
+
+% ------------------ DOCUMENT START
+% -----------------------------------------------------------------
+% ------------------
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    \noindent This manuscript serves as an aid to prepare for
+    Michigan Technological University \emph{Linear Algebra}
+    Material is presented in a similar fashion to Yang Yang's Fall 2024 instruction 
+    of MA4430, which is based upon Mark Gockenbach's \emph{Finite Dimensional Linear Algebra
+    Textbook}.
+\end{abstract}
+
+\newpage
+
+% ------------------ TABLE OF CONTENTS
+% -----------------------------------------------------------------
+% ------------------
+\tableofcontents 
+
+\newpage
+
+% ------------------ CHAPTER: INTRO
+% -----------------------------------------------------------------
+% ------------------
+\section{Introduction}\label{ch:intro}
+
+    \subsection{Fields}\label{sec:fields}
+        \begin{definition}\label{def:feild}
+            Let $F$ be a nonempty set equipped with two binary operations,
+            \emph{scalar addition} and \emph{scalar multiplication}, defined as
+            \begin{itemize}
+                \item $(\alpha, \beta) \in F \times F ~ \mapsto ~ \alpha + \beta \in F$
+                \item $(\alpha, \beta) \in F \times F ~ \mapsto ~ \alpha \cdot \beta \in F$.
+            \end{itemize}
+            We refer to the elements of $F$ as \emph{scalars} and we say
+            $F$ is a \textbf{field} 
+            \begin{flalign*}
+                & \quad \iff ~ F \text{ is a \emph{commutative ring.}} &&\\
+                &\quad  \iff  \begin{cases*}
+                    ~ \text{F is abelian group under addition} \\
+                    ~ \text{F is abelian group w/ unity under multiplication}
+                \end{cases*}&&\\
+                &\quad  \iff \begin{cases*}
+                    (1)~ \al + \be = \be + \al \\
+                    (2)~ (\al + \be) + \gam = \al + (\be + \gam) \\
+                    (3)~ \exists \text{ an additive identity } 0 \in F ~ : ~ \al + 0 = \al \\ 
+                    (4)~ \exists \text{ an additive inverse } -\al \in F ~ : ~ \al + (-\al) = 0 \\ 
+                    (5)~ \al \be = \be \al \\ 
+                    (6)~ (\al \be) \gam = \al (\be \gam) \\ 
+                    (7)~ \exists \text{ a multiplicative identity } 1 \in F ~ : ~ \al \cdot 1 = \al \\
+                    (8)~ \exists \text{ a multiplicative inverse } \al^{-1} \in F ~ : ~ \al \cdot \al^{-1} = 1 \\ 
+                    (9)~ \al(\be + \gam) = \al \beta + \al \gam 
+                \end{cases*} &&
+            \end{flalign*}
+            for all $\al, \be, \gam \in F$.
+        \end{definition}\todo{state colloquial property names in \cref{def:feild}}\
+
+        \begin{remark}
+            In any feild $F$, \emph{subtraction} and \emph{division} of scalars are, resp., defined using
+            the addition and multipication operations, i.e., we define
+            \begin{itemize}
+                \item $(\alpha, \beta) \in F \times F \setminus \{ 0 \} ~ \mapsto ~ \frac{\alpha}{\beta} \in F 
+                    ~ : ~ \frac{\alpha}{\beta} : = \al \cdot \be^{-1}$
+                \item $(\alpha, \beta) \in F \times F ~ \mapsto ~ \al - \be \in F
+                        ~ : ~ \al - \be := \al + (-\be)$ 
+            \end{itemize}
+            Properties $3$ and $4$ of \cref{thm:field_basics}, that subtraction and division are well-defined maps.
+        \end{remark}\
+
+        \begin{theorem}\label{thm:field_basics}
+            Let $F$ be a field, then
+            \begin{enumerate}
+                \item $\uexists 0 \in F ~ : ~ \alpha \cdot 0 = 0 ~ \forall ~ \alpha \in F$\\
+                    \red{Let $0, z \in F$ both be additive identities, then
+                    $$
+                        \begin{cases*}
+                            z + 0 = z \\
+                            0 + z = 0
+                        \end{cases*}.
+                    $$\
+                    But note $z + 1 = 1 + z$, so, $z = z \cdot 0 = 0 \cdot z = 0$.}
+                \item $\uexists 1 \in F ~ : ~ \alpha \cdot 1 = \alpha ~ \forall ~ \alpha \in F$\\
+                    \red{Let $1, 1' \in F$ both be multiplicative identities, then
+                    $$
+                    \begin{cases*}
+                        1' \cdot 1 = 1' \\
+                        1 \cdot 1' = 1
+                    \end{cases*}.
+                    $$\
+                    But note $1' \cdot 1 = 1 \cdot 1'$, so, $1' = 1' \cdot 1 = 1 \cdot 1' = 1$.}
+                \item $\uexists -\alpha$ for each $\alpha \in F ~ : ~ -\alpha + \alpha = 0$ 
+                \item $\uexists \alpha^{-1}$ for each $\alpha \in F \setminus \{ 0 \} ~ : ~ \alpha^{-1} \cdot \alpha = 1$ 
+                \item if $\alpha, \beta, \gamma \in F ~ : ~(\be + \gam) \al = \be \al + \gam \al $
+                \item if $\alpha, \beta, \gamma \in F ~ : ~ \alpha + \gamma = \beta + \gamma ~ \iff ~ \alpha = \beta$ 
+                \red{\begin{flalign*}
+                    \because ~ \alpha + \gamma = \beta + \gamma ~ \iff & ~ (\alpha + \gamma) + (-\gamma) = \beta + \gamma + (-\gamma) &&\\
+                    \iff & ~ \alpha + (\gamma + (-\gamma)) = \beta + (\gamma + (-\gamma)) &&\\
+                    \iff & ~ \alpha + 0 = \beta + 0 &&\\
+                    \iff & ~ \alpha = \beta &&
+                \end{flalign*}}
+                \item if $\alpha, \beta \in F$ and $\gamma \in F \setminus \{ 0 \} ~ : ~ \alpha \cdot \gamma = \beta \cdot \gamma ~ \iff ~ \alpha = \beta$ 
+                \item $\forall ~ \alpha \in F$, $0 \cdot \alpha = 0$ and $1 \cdot \alpha = \alpha$. 
+            \end{enumerate}
+        \end{theorem}\
+
+        The expression $- \alpha \beta$ is formally ambiguous; e.g., is it $(-\alpha) \beta$ or $-(\alpha \beta)$? 
+        The following result clarifies our notation.\\ 
+
+        \begin{theorem}[Feild Notation]\label{thm:field_notation}
+            Let $F$ be a field, then $\forall ~ \alpha, \beta, \gamma \in F$:
+            \begin{enumerate}
+                \item $-(-\alpha) = \alpha$ \
+                \item $- (\alpha + \beta) = - \alpha + (-\beta) = - \alpha - \beta$\
+                \item $- (\alpha - \beta) = - \alpha + \beta$\
+                \item $\alpha (- \beta) = -(\alpha \beta)$ \ 
+                \item $(-\alpha)(-\beta) = \alpha \beta$ \
+                \item $(-\alpha)(\beta) = -(\alpha \beta)$ \ 
+                \item $(-\alpha)^{-1} = -(\alpha^{-1})$ \
+                \item $(\alpha \beta)^{-1} = (\alpha^{-1} \beta^{-1})$ \
+                \item $\alpha(\beta - \gamma) = \alpha \beta - \alpha \gamma $\
+                \item $(\beta - \gamma) \alpha = \beta \alpha - \gamma \alpha $ \
+            \end{enumerate}
+        \end{theorem}
+        \begin{proof}
+            \red{ref: text sec. 2.1}
+        \end{proof}\
+
+        \begin{example}
+            Commonly used feilds are $\R$, $\C$, $\Z_p$ (for prime $p$), or $\Q$.
+            Note $\Z$ isn't a feild as it fails to have multiplicative inverses.
+            Similarly, $\R^+ = (0, \infty)$ fails to have additive inverses.
+        \end{example}\
+
+        \begin{example}
+            Note that $-1 \neq 0$ in any field $F$.
+            \begin{proof}
+                Suppose the contrary that $-1 = 0$ in feild $F$. So $\forall ~ \al \in F$
+                \begin{flalign*}
+                    \quad -1 = 0 \iff \al + (-1) = \al + 0 \iff \al + (-1) = \al, &&
+                \end{flalign*}
+                then choosing $\al = 1$ we arrive at a contradiction, namely, $1 + (-1) = 0 \neq 1$.
+            \end{proof}
+        \end{example}\
+
+        \begin{example}
+            Note that $-1 \neq 1$ fails to hold for all feilds, e.g.,
+            Consider $\Z_2 = \{ 0, 1\}$, here $-1 \mod 2 \cong 1$. \
+        \end{example}
+
+\newpage
+
+
+
+% ------------------ CHAPTER: Linear Spaces
+% -----------------------------------------------------------------
+% ------------------
+
+\section{Linear Spaces}\label{ch:lin_sps}
+
+    \subsection{Spaces and Subspaces}\label{sec:lin_sps_and_subsps}
+        \begin{definition}\label{def:lin_sp}
+            Let $F$ be a feild and $V$ be a nonempty set equipped with
+            vector addition and scalar-vector multiplication defined as
+            \begin{itemize}
+                \item $(\vct{u}, \vct{v}) \in V \times V \mapsto \vct{u} + \vct{v} \in V$ \
+                \item $(\alpha, \vct{u}) \in F \times V \mapsto \alpha \vct{v} \in V$. \
+            \end{itemize}
+            We that $(V, F)$ is a \textbf{linear space} (or that $V$ is linear space over $F$) when
+            $\forall ~ \vct{u}, \vct{v}, \vct{w} \in V$ and $\al, \be \in F$
+            \begin{enumerate}
+                \item $\vct{u}\in V \implies$ \begin{flalign*}
+                    \begin{cases*}
+                        \exists ~ \vct{0} \in V ~ : ~ \vct{u} + \vct{0} = \vct{u}  & \text{(existence of additive identity)}\\
+                        \exists ~ \vct{-u} \in V ~ : ~ \vct{u} + \vct{-u} = \vct{0}& \text{(existence of additive inverse)}
+                    \end{cases*}.
+                \end{flalign*}
+                \item $\vct{u}, \vct{v} \in V \implies$
+                \begin{flalign*}
+                    \begin{cases}
+                        \vct{u} + \vct{v} = \vct{v} + \vct{u}& \text{(commutative prop. of vec. addition)}\\
+                        (\vct{u} + \vct{v}) + \vct{w} = \vct{v} + (\vct{u} + \vct{w})& \text{(associative prop. of vec. addition)}
+                    \end{cases}.
+                \end{flalign*}
+                \item $\vct{u}\in V, \al \in F ~ \implies ~ \al (\be\vct{u}) = (\al \be)\vct{u}$ \hspace{1.12in} (associative prop of scalar-vec. multiplication)
+                \item $\vct{u} \in V \implies 1 \cdot \vct{u} = \vct{u}$ s.t. $1\in F$ is the multiplicative identity.
+                \item  $\vct{u}, \vct{v} \in V \implies$ distributivity of scalars over vector addition, i.e.,
+                \begin{flalign*}
+                    \begin{cases}
+                        \al(\vct{u} + \vct{v}) = \al\vct{v} + \al\vct{u} \\
+                        (\vct{u} + \vct{v})\al = \vct{v}\al + \vct{u}\al \\
+                    \end{cases}
+                \end{flalign*}
+            \end{enumerate}
+        \end{definition}\
+
+        \begin{definition}\label{def:lin_subsp}
+            Let $(V, F)$ be a linear space and $U \subset V$, then $U$ is a \textbf{linear subspace} of $V$ over
+            $F$ if
+            \begin{enumerate}
+                \item $\vct{0} \in U$
+                \item $\vct{u}, \vct{v} \in U \implies \vct{u} + \vct{v} \in U$
+                \item $\vct{u} \in U, \alpha \in F \implies \al \vct{u} \in U$
+            \end{enumerate}
+        \end{definition}
+
+        \begin{theorem}
+            Let $U \subset V$ be a linear subspace of $V$, then $(U, F)$ is a linear space.
+        \end{theorem}
+
+        \begin{proof}
+            The algebraic properties (namely, 2, 3, 4) of vec. addition and scalar-vec. multiplication hold on
+            $U$ as they are inhereted from $V$. Next, $0 \in U$ by p1. of a linear subsp. It r. t. s. the
+            existence of an additive identity. Note that $\vct{u} \in U$ implies  $-\vct{u} \in U$, by 
+            prop. 2 of \cref{thm:field_basics}, so $\vct{u} + (-1)\vct{u} = \vct{u} - \vct{u} = \vct{0}$.
+            Consequently, we've shown that def~\ref{def:lin_subsp} implies def~\ref{def:lin_sp}
+        \end{proof}\
+
+        \begin{definition}
+            Let $\vct{u}, \vct{v}_1, \vct{v}_2, \dots, \vct{v}_n \in V$, then 
+            we say $\vct{u}$ is a \textbf{linear combination} of $ \vct{v}_1, \vct{v}_2, \dots, \vct{v}_n
+            ~ \iff ~ \exists ~ \al_1, \al_2, \dots \al_n \in F ~ : ~ \vct{u} = \al_1 \vct{v}_1 + \al_2 \vct{v}_2 + \dots + \al_n \vct{v}_n$.
+        \end{definition}\
+        
+        \begin{remark}
+            $\{ \vct{0} \} \subset V$ satisfies the definition of a linear subspace, which we
+            refer to as the \emph{trival subspace}. It r.t.s that every nontrival subset of $V$
+            correspond to a \emph{nontrival subspace}.
+        \end{remark}\
+
+        \begin{definition}\label{def:span_space}
+            The \textbf{span space} of $\vct{v_1}, \dots , \vct{v_n} \in V$ is the set of all linear combinations
+            of $\vct{v_1}, \dots , \vct{v_n}$, i.e., 
+            $$
+                sp\{ \vct{v_1}, \dots , \vct{v_n}\} = \{ \sum_{i=1}^n \al_i \vct{v_i} ~|~ \forall ~\al_i \in \R : 1 \leq i \leq n \}
+            $$
+        \end{definition}\
+
+        \begin{theorem}\label{thm:subsp_span}
+            Let $\vct{v_1}, \dots , \vct{v_n} \in V$, then $S = sp\{\vct{v_1}, \dots , \vct{v_n} \}$ is a linear subspace of $V$ over $F$.
+        \end{theorem}
+        \begin{proof}
+            $\vct{0} \in S \quad \because \quad \al_1 = \dots = \al_n = 0 \in F \quad \implies \quad \sum_{i=1}^n \al_i \vct{v_i} = \vct{0}$
+        \end{proof}\
+
+        \begin{definition}\label{def:lin_dep}
+            Let $\vct{v_1}, \dots , \vct{v_n} \in V$, then $\{\vct{v_1}, \dots , \vct{v_n}\}$ is \textbf{linear dependent} if
+            \begin{flalign*}
+                \sum_{i=1}^n \al_i \vct{v_i} = \vct{0} ~ : ~ \al_i \neq 0 \text{ for some } i \in [1, n]. &&
+            \end{flalign*}
+        \end{definition}\
+
+        \begin{definition}\label{def:lin_indep}
+            Let $\vct{v_1}, \dots , \vct{v_n} \in V$, then $\{\vct{v_1}, \dots , \vct{v_n}\}$ is \textbf{linear independent} if
+            \begin{flalign*}
+                \sum_{i=1}^n \al_i \vct{v_i} = \vct{0} \implies \al_i = 0 \in F \text{ for all } i \in [1, n]. &&
+            \end{flalign*}
+        \end{definition}\
+
+        \begin{definition}\label{def:basis}
+            Let $\vct{v_1}, \dots , \vct{v_n} \in V$, then $\{\vct{v_1}, \dots , \vct{v_n}\}$ is a \textbf{basis} of $V$ if
+            \begin{flalign*}
+                \begin{cases*}
+                    \{\vct{v_1}, \dots , \vct{v_n}\} \text{ is linearly independent}\\
+                    sp\{\vct{v_1}, \dots , \vct{v_n} \} = V
+                \end{cases*} &&
+            \end{flalign*}
+        \end{definition}\
+
+        \begin{definition}
+            \label{def:dimension}
+            Let  $\{\vct{v_1}, \dots , \vct{v_n}\} \subset V$ be a basis, then we say the \textbf{dimension} of $V$ is
+            $\dim V = n$.
+        \end{definition}\
+        We are primarly concerned with finite dimensional vector spaces, however, \cref{def:basis} may be
+        extended when $\nexists ~ \vct{v_1}, \dots , \vct{v_n} \in V ~ : ~ sp\{\vct{v_1}, \dots , \vct{v_n} \} = V$;
+        such topics are disscussed in a graduate functional analysis course.\\
+
+        \td{Conclude Section. Adding Homework 1 Questions and relevant questions that appears on past exams}
+    \newpage
+    
+    \subsection{Linear Operators}\label{sec:lin_ops}
+
+    \begin{definition}\label{def:lin_op}
+        Let $X$ and $Y$ be linear spaces over $F$,
+        then $\lmapXtoY$ (i.e., $L$ maps $X$ into $Y$) is a \textbf{linear operator} if
+        \begin{flalign*}
+            (1) & \quad L(\vecu + \vecv) = L(\vecu) + L(\vecv) \quad \forall ~ \vecu, \vecv \in X &&\\
+            (2) & \quad L(\al \vecu) = \al L(\vecu) \quad \forall ~ \vecu, \vecv \in X &&
+        \end{flalign*}
+    \end{definition}\
+
+    \begin{remark}
+        To prove $\lmapXtoY$ is a linear operator we may check that $(1)$ and $(2)$ of \cref{def:lin_op}
+        hold independently, or, it's sufficient to show
+        \begin{flalign*}
+            L(\al\vecu + \be\vecv) = \al L(\vecu) + \be L(\vecv) \quad \forall ~ \vecu, \vecv \in X, ~\al, \be \in F. &&
+        \end{flalign*}
+    \end{remark}\
+
+    \begin{example}\label{ex:lin_ops}
+        Determine if the following operators are linear:
+        \begin{enumerate}
+            \item $T: \Pl_n(\R) \mapsto \Pl_{n+1}(\R)$ \text{ such that } $T(a_0 + a_1 x  + \cdots + a_n x^n) = x (a_0 + a_1 x + \cdots + a_n x^n)$\\
+            \red{
+                Let 
+                \begin{flalign*}
+                    p, v \in \Pl_n(\R) ~ : ~ \begin{cases*}
+                        ~p(x) ~:=~ a_0 + a_1 x + \cdots + a_n x^n ~=~ \sumforall a_i x^i\\
+                        ~q(x) ~:=~ a_0 + a_1 x + \cdots + a_n x^n ~=~ \sumforall b_i x^i 
+                    \end{cases*} &&
+                \end{flalign*}
+                then $\forall ~ \al, \be \in F$
+                \begin{flalign*}
+                    T(\al p(x) + \be q(x)) & = T\bigg(\al \sumforall a_i x^i + \be \sumforall b_i x^i \bigg) &&\\
+                    \quad & = x \bigg( \al \sumforall a_i x^i + \be \sumforall b_i x^i \bigg)&& \\
+                    \quad & = x \big(\al \sumforall a_i x^i) + x \big(\be \sumforall b_i x^i \big)&&\\
+                    \quad & = (x \al) \sumforall a_i x^i + (x \be) \sumforall b_i x^i&&\\
+                    \quad & = (\al x) \sumforall a_i x^i + (\be x) \sumforall b_i x^i&&\\
+                    \quad & = \al \bigg(x \sumforall a_i x^i\bigg) + \be \bigg(x \sumforall b_i x^i\bigg)&&\\
+                    \quad & = \al T(p(x)) + \be T(q(x)) \quad \therefore ~ T\text{'s a linear operator}&&
+                \end{flalign*}}
+            \item $D: \Pl_n(\R) \mapsto \Pl_{n-1}(\R)$ \text{ such that } $D(p(x)) = p'(x)$\\
+            \red{
+                Let $p(x), q(x) \in \Pl_n(\R), ~ \al, \be \in F$, then
+                \begin{flalign*}
+                    D(\al p(x) + \be q(x)) &= \dfrac{d}{dx}\bigg[ \al p(x) + \be q(x) \bigg] &&\\
+                            & = \al \dfrac{dp}{dx} + \be \dfrac{dq}{dx} &&\\
+                            & = \al p'(x) + \be q'(x)&&\\
+                            & = \al D(p(x)) + \be D(q(x)) \quad \therefore ~ D\text{'s a linear operator}&&
+                \end{flalign*}
+            }
+            \item $A: \Pl_n(\R) \mapsto \Pl_{n_+1}(\R)$ \text{ such that } $A(a_0 + a_1 x  + \cdots + a_n x^n) 
+                = a_0 x + a_1 \frac{x^2}{2} + \cdots + a_n \frac{x^{n+1}}{n+1}$\\
+            \red{
+                Let
+                \begin{flalign*}
+                    p, q \in \Pl_n(\R) ~ : ~ \begin{cases*}
+                    ~p(x) ~:=~ a_0 + a_1 x + \cdots + a_n x^n ~=~ \sumforall a_i x^i\\
+                    ~q(x) ~:=~ a_0 + a_1 x + \cdots + a_n x^n ~=~ \sumforall b_i x^i 
+                \end{cases*}, &&
+                \end{flalign*}
+                then $\forall ~ \al, \be \in F$
+                \begin{flalign*}
+                    A(\al p(x) + \be q(x)) &= A\bigg( \al \sumforall a_i x^i + \be \sumforall b_i x^i  \bigg) &&\\
+                            & = \int\bigg( \al \sumforall a_i x^i + \be \sumforall b_i x^i \bigg)~dx &&\\
+                            & = \al \int \sumforall a_i x^i ~dx + \be \int \sumforall b_i x^i ~dx && \\
+                            & = \al A\bigg( \sumforall a_i x^i \bigg)+ \be A \bigg(\sumforall a_i x^i\bigg) && \\
+                            & = \al A(p(x)) + \be A(q(x)) \quad \therefore ~ A\text{'s a linear operator} &&
+                \end{flalign*}
+            }
+        \end{enumerate}
+    \end{example}
+
+    \begin{theorem}
+        Let $X$ and $Y$ be linear spaces over $F$ and $\lmapXtoY$ be linear, then 
+        \begin{flalign*}
+            \forall ~ \al_1, \dots, \al_2 \in F, ~ \vecu_1, \dots, \vecu_n \in X, \quad L\bigg(\sumforall \al_i \vecu_i \bigg) = \al_i \sumforall L(\vecu_i) &&
+        \end{flalign*}
+    \end{theorem}
+    \begin{proof}
+        TODO; ref notes. This is a great instance of strong induction being the prefered argument instead of traditional weak induction.
+    \end{proof}\
+    
+    Linear operator $\lmapXtoY$ is a \emph{function} in the elementary 
+    sense, however, we say $L$ is an operator, map, or transformation
+    because often the elements of the domain $X$ and codomain $Y$ are functions themselves.\\
+
+    Let $X$, $U$, and $Y$ be linear spaces over $F$.
+    If $L : X \mapsto U$ and $M : U \mapsto Y$ are
+    general operators, linear or nonlinear, then
+    
+    \begin{enumerate}
+        \item the codomain of $L$ equals the domain of $M$ (i.e., $U$)
+        \item the composition $M \circ L : X \mapsto Y$ is well defined 
+        \begin{flalign*}
+            & \quad \iff ~ R(L) = \text{dom}(M) && \\
+            & \quad \iff ~ L \text{ maps } X \text{ onto all of } && \\
+            & \quad \iff ~ L \text{ surjective} &&
+        \end{flalign*}
+    \end{enumerate}
+
+    When $L$ and $M$ are linear, we may say more. (\red{Ref diagram pg. 8, nb. 1; add similiar figure})
+
+    \begin{prop}\label{prop:composing_linops}
+        If $L : X \mapsto U$ and $M : U \mapsto Y$ are linear operators, then
+        $M \circ L$ is a well-defined linear operator.
+    \end{prop}
+    \begin{proof}\blue{
+        We first a.t.s $(M \circ L) ~:=~ M(L(x))$ satisfies \cref{def:lin_op}; observe
+        \begin{flalign*}
+            & (M \circ L) (\al \vx) = M(L(\al \vx)) =  M(\al L(\vx)) = \al M(L(\vx)) \
+                = \al (M \circ L)(\vx),&&\\
+            & \quad \forall ~ \al \in F, ~ \vx \in X  &&\\
+            & (M \circ L) (\vu + \vv) = M(L(\vu + \vv)) = M(L(\vu) + L(\vv)) 
+                = M(L(\vu)) + M(L(\vv)) =  (M \circ L) (\vu) + (M \circ L) (\vv),&&\\
+            & \quad \forall ~ \al \in F, ~ \vx \in X &&
+        \end{flalign*}
+        Consequently, the compostion of linear operators is linear which we'll often denote as $M \circ L = ML$.\\
+        It r.t.s $(M \circ L)$ is well defined, which follows from the closure of $\Ll(X, Y)$; accomplished
+        in \cref{sec:more_linop_props}
+    }\end{proof}\
+
+    \begin{prop}\label{prop:linop_maps_0to0}
+        Let $\lmapXtoY$ be linear and $\zv_X$ and $\zv_Y$ denote the additive identities of $X$ and $Y$ resp., then 
+        $L(\zv_X) = \zv_Y$.
+    \end{prop}
+    
+    \begin{proof}\blue{
+        For $\al \in F$ it holds that $\al~\zv_X = \zv_X ~ \implies ~ L(\zv_X) = L(\al~\zv_X) = \al L(\zv_x)$.
+        But then choosing $\al = 0$ we have that $L(\zv_X) = 0  L(\zv_x) = \zv_Y$.
+    }\end{proof}\
+
+    \begin{remark}
+            In our pf. of prop. \ref{prop:linop_maps_0to0} we choose $\al$ so our result holds; 
+            there may exists nonzero/nontrival choices of $\al$ such that 
+            $\al L(\zv_x) = \zv_Y$.
+    \end{remark}\ 
+
+    \begin{example}
+        Is $T : \R^2 \mapsto \R^2 ~ : ~ T(x_1, ~x_2) = (|x_1|, ~2 x_2)$ a linear operator?\\
+        \begin{solution}\red{    
+            No! If $\al = -1$ and $x_1 = x_2 = 1$, then
+            \begin{flalign*}
+                \quad \begin{cases*}
+                    \al T(x_1, x_2) = -1 T(1, 1) = -1 (|1|, ~2 \cdot 1) = (-1, -2)\\
+                    T(\al x_1, \al x_2) = T((-1(1, 1))) = T(-1, -1) = (1, -2) 
+                \end{cases*}
+                \quad \implies \quad \al T(x_1, x_2) \neq  T(\al x_1, \al x_2) &&
+            \end{flalign*}
+            Since 
+            \begin{flalign*}
+                \quad \al T(x_1, x_2) =  T(\al x_1, \al x_2) ~ \forall ~ \al \in \R, ~ (x_1, x_2) \in \R^2,&& 
+            \end{flalign*}
+
+            we've shown by counter-example that $T$ isn't a linear operator.\
+        }
+        \end{solution}
+
+    \end{example}\ 
+
+    An important type of linear operator is induced by a \emph{matrix}. As we'll see,
+    in a sense, all linear operators between finite dimensional linear spaces
+    are defined by a matrix.\\
+
+    \begin{definition}\label{def:matrix}
+        Let $F$ be a feild, then an \textbf{$m \times n$ matrix} is a collection of $m\cdot n$ scalars
+        s.t. $\aij ~ \forall ~ i \in [m], ~ j \in [n]$ arranged as a $2D$-array
+        \begin{flalign*}
+            \quad A ~ : = ~ \matr{
+            \ea{1}{1} & \ea{1}{2} & \dots & \ea{1}{n} \\ 
+            \ea{2}{1} & \ea{2}{2} & \dots & \ea{2}{n} \\ 
+            \vdots & \vdots & \ddots & \vdots \\
+            \ea{n}{1} & \ea{n}{2} & \dots & \ea{n}{n} 
+        } &&
+        \end{flalign*}
+        We say matrix $A$ has $m$ \textbf{rows}
+        \begin{flalign*}
+            \quad (\ea{1}{1}, \ea{1}{2}, \dots, \ea{1}{n}), ~ \dots ~ (\ea{i}{1}, \ea{i}{2}, \dots, \ea{i}{n}) 
+                ~ \dots ~ (\ea{m}{1}, \ea{m}{2}, \dots, \ea{m}{n})&&
+        \end{flalign*}
+        and that $A$ has $n$ \textbf{columns}
+        \begin{flalign*}
+            \quad (\ea{1}{1}, \ea{2}{1}, \dots, \ea{m}{1}), ~ \dots ~ (\ea{1}{j}, \ea{2}{j}, \dots, \ea{m}{j}) 
+                ~ \dots ~ (\ea{1}{n}, \ea{2}{n}, \dots, \ea{m}{n}). &&
+        \end{flalign*}
+    \end{definition}
+
+    \newpage 
+
+    \begin{remark}\label{rmk:matrix_def}
+        By the def. of an $m \times n$ matrix $A$ (\ref{def:matrix}), it follows that\
+        \begin{enumerate}
+            \item the $i$th row $(\ea{i}{1}, \ea{i}{2}, \dots, \ea{i}{n}) \in F^n$ and the $j$th column $(\ea{1}{j}, \ea{2}{j}, \dots, \ea{m}{j}) \in F^m$
+            \item $A = \big[\vaf |  \dots | \vaj | \dots | \van \big] ~ :~ \vaj = (\ea{1}{j}, \ea{2}{j}, \dots, \ea{m}{j})$
+            \item $A$ has $m \cdot n$ \emph{degree's of freedom}
+            \item $\aij$ is found at the $ith$ row and $j$th column $\quad$ \boxed{
+                \text{Remeber: \underline{right row}, \underline{left column} to locate $\aij$}
+            }
+            \item  we say an $m \times n$ matrix $A \in F^{m \times n}$
+            \item  when $m = n$, then $A \in F^{n \times n}$ is a \emph{square} matrix.
+        \end{enumerate}
+    \end{remark}\ 
+
+    \begin{definition}\label{def:matrix_vec_mult}
+        Let 
+        $
+            A \in F^{m \times n} ~ : ~ A = \big[\vaf |  \dots | \vaj | \dots | \van \big] \text{ and }
+            \vx \in F^n ~ : ~ \vx = (x_1, \dots, x_j, \dots, x_n)
+        $
+        then we define the \textbf{matrix-vector} product as
+        \begin{flalign*}
+            A \vx ~ := ~ \sum_{j = 1}^n (\vct{x})_j \vaj  ~ = ~ \sumfor{j}x_j \vaj, &&
+        \end{flalign*}
+        i.e., $A \vx$ is a linear combination of the column vectors of $A$ with the components of $\vx$ chosen as the weights.
+    \end{definition}\
+
+    \begin{remark}\label{rmk:comp_scalar_vec}
+        Since addition and scalar-vector multiplication are defined componentwise,
+        the $i$th-component of $A \vx \in F^m$ may be written as
+        \begin{flalign*}
+            (A \vx)_i ~ = ~ &\bigg( \sumfor{j} x_j \vaj \bigg)_i ~ = ~ \sumfor{j} x_j \ea{i}{j} ~ = ~ \sumfor{j} \ea{i}{j} x_j
+                ~ = ~ \bigg( \sumfor{j} \vaj x_j  \bigg)_i 
+                ~\text{ for }~ i = 1, \dots, n &&\\
+            &\implies A \vx = ~ = ~ \sumfor{j}x_j \vaj ~ = ~ \sumfor{j} \vaj x_j. &&
+        \end{flalign*}\ 
+    \end{remark}
+
+    \begin{theorem}
+        Let $F$ be a feild and suppose $A \in F^{m \times n}$, then $\lmapFntoFm$ defined by $L(\vx) = A \vx$
+        is a linear operator.
+    \end{theorem}
+    \begin{proof}
+        \red{TODO: ref, pg. 6, nb. 1}
+    \end{proof}\ 
+
+    \begin{example}
+        Suppose that $T: \R^3 \mapsto \R^3$ is linear and we know that
+        \begin{flalign*}
+            \quad T\bigg(\vect{1 \\ 0 \\ 0}\bigg) = \vect{1 \\ 2\\ 3},
+                \quad T\bigg(\vect{0 \\ 1\\ 9}\bigg) = \vect{4 \\ 5\\ 0},
+                \quad T\bigg(\vect{0\\ 0 \\ 1}\bigg) = \vect{7 \\ 8 \\ 9}. &&
+        \end{flalign*}
+
+        Find the matrix $A \in \R^{3 \times 3}$ defining linear operator $T$.
+        \begin{solution}
+            \red{TODO: ref, pg. 7, nb. 1}
+        \end{solution}
+    \end{example}\
+
+    \begin{definition}\label{def:matrix_matrix_prod}
+        Let $A \in F^{m \times n}$ and $B \in F^{p \times q} ~ : ~ q = m$,
+        then the \textbf{matrix-matrix product} $BA \in F^{p \times n}$ is
+        defined by $BA = \big[ B \vaf | \cdots | B \vaj | \cdots | B \van \big]$
+    \end{definition}\ 
+
+    \begin{example}
+        Show that $f: \R \mapsto \R ~ : ~ f(x) = x^2$ is not linear.\\
+        \begin{solution}
+            \red{
+                Let $\al = -1 \in F$ (i.e., working in linear sp. $(\R, F)$),
+                then $\forall ~ x \in \R$
+                \begin{flalign*}
+                    \quad \al f(x) = \al x^2 = -1 \cdot x^2 ~ \neq ~  x^2 = (-1 \cdot x)^2 = f(\al x). &&
+                \end{flalign*}
+                So $f(\al x) \neq \al f(x) ~ \forall ~ \al \in F, ~ x \in \R ~\implies ~ f \text{ isn't a linear operator}.$ 
+            }
+        \end{solution}
+    \end{example}\
+
+\newpage
+
+
+% ------------------ SECTION
+% -----------------------------------------------------------------
+    
+    \subsection{Linear Operator Properties}\label{sec:linop_props}\
+
+        \subsubsection{Linear Spaces of Linear Operators}\label{sec:linop_props:lin_spaces}
+
+        \subsubsection{The Matrix of a Linear Operators}\label{sec:linop_props:matrices}
+
+        \subsubsection{Spanning Sets and Bases}\label{sec:linop_props:bases}
+    
+        \subsubsection{The Matrix Transpose}\label{sec:linop_props:matrix_transpose}
+
+    \newpage
+
+    \subsection{Isomorphic Vector Spaces}\label{sec:isomorphic_lin_sps}\
+
+    \subsection{Linear Operator Equations}\label{sec:lin_op_eqtns}\
+
+    \subsection{Fundamental Theorem of Finite Dimensional Linear Algebra}\label{sec:ftola}
+
+        \subsubsection{Inverse of a Linear Operator}
+
+        \subsubsection{Inverse of a Square Matrix}
+
+    \newpage
+
+    \subsection{Gaussian Elimination}\label{sec:ge}
+
+\newpage
+
+% ------------------ CHAPTER: INTRO
+% -----------------------------------------------------------------
+% ------------------
+\section{Introduction}\label{ch:intro}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ------------------ END DOCUMENT
+% -----------------------------------------------------------------
+% ------------------    
+\end{document}
