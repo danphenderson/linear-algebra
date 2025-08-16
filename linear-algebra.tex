@@ -414,7 +414,7 @@
         \end{flalign*}
     \end{enumerate}
 
-    When $L$ and $M$ are linear, we may say more. (\red{Ref diagram pg. 8, nb. 1; add similiar figure})
+    When $L$ and $M$ are linear, we may say more. (\red{Ref diagram pg. 8; add similiar figure})
 
     \begin{prop}\label{prop:composing_linops}
         If $L : X \mapsto U$ and $M : U \mapsto Y$ are linear operators, then
@@ -543,20 +543,20 @@
         is a linear operator.
     \end{theorem}
     \begin{proof}
-        \red{TODO: ref, pg. 6, nb. 1}
+        \red{TODO: ref, pg. 6}
     \end{proof}\ 
 
     \begin{example}
         Suppose that $T: \R^3 \mapsto \R^3$ is linear and we know that
         \begin{flalign*}
-            \quad T\bigg(\vect{1 \\ 0 \\ 0}\bigg) = \vect{1 \\ 2\\ 3},
+                \quad T\bigg(\vect{1 \\ 0 \\ 0}\bigg) = \vect{1 \\ 2\\ 3},
                 \quad T\bigg(\vect{0 \\ 1\\ 9}\bigg) = \vect{4 \\ 5\\ 0},
                 \quad T\bigg(\vect{0\\ 0 \\ 1}\bigg) = \vect{7 \\ 8 \\ 9}. &&
         \end{flalign*}
 
         Find the matrix $A \in \R^{3 \times 3}$ defining linear operator $T$.
         \begin{solution}
-            \red{TODO: ref, pg. 7, nb. 1}
+            \red{TODO: ref, pg. 7}
         \end{solution}
     \end{example}\
 
@@ -583,9 +583,6 @@
 \newpage
 
 
-% ------------------ SECTION
-% -----------------------------------------------------------------
-    
     \subsection{Linear Operator Properties}\label{sec:linop_props}\
 
         \begin{definition}\label{def:space_of_linops}
@@ -605,7 +602,7 @@
 
         \begin{proof}
             \blue{Here w.a.t. demonstrate the closure of the set of linear operators $\Ll(X,Y)$.}
-            \red{TODO, ref. pg. 8, nb. 1}
+            \red{TODO, ref. pg. 8}
         \end{proof}\ 
     
         \begin{theorem}\label{lem:linop_props:linop_sp}
@@ -633,17 +630,17 @@
             such that $T(\vx) = A \vx ~ \forall ~ \vx \in F^n$.
         \end{theorem}
         \begin{proof}
-            \red{TODO: pg. 9, nb. 1}
+            \red{pg. 9}
         \end{proof}\
 
         \begin{example}\label{ex:linop_props}
             Find the matrix representing the linear operators:
             \begin{enumerate}
                 \item Let $T : \R^2 \mapsto \R^2$ be a reflection about x-axis.
-                \red{TODO: pg. 10, nb. 1}
+                \red{pg. 10}
                 \item Let $T : \R^2 \mapsto \R^2$ be a rotation of $\theta$ degrees
                 in the counter-clockwise-direction.
-                \red{TODO: pg. 10, nb. 1 (also, add prev. similar example here)}
+                \red{pg. 10 (also, add prev. similar example here)}
             \end{enumerate}
         \end{example}\
 
@@ -665,9 +662,172 @@
 
     \medskip
 
-    \newpage
+    \medskid
+    
+    \subsection{Isomorphic Vector Spaces}\label{sec:isomorphic_lin_sps}\ 
+        We a.t.s that linear operators between finite-dimensional linear
+        spaces are equivalent algebraically to some Euclidean space. I.e.,
+        \begin{flalign*}
+            \quad \uexists A \in F^{m \times n} \quad \forall ~ T \in \Ll(F^n, F^m) \quad : \quad T(\vx) = A \vx ~ \forall ~ x \in F^n &&
+        \end{flalign*}
+        namely, we a.t.s. \cref{sec:linop_props:existence_and_uniqueness}?\\
+        
+        \td{Confusing, see pg. 11.1. Notes appear to be a bit out of order.}\
 
-    \subsection{Isomorphic Vector Spaces}\label{sec:isomorphic_lin_sps}\
+        Recall, we classify $f: X \mapsto Y$ for arbitrary sets $X$ and $Y$ as
+        \begin{enumerate}
+            \item \textbf{surjective (onto)}
+            \begin{flalign*}
+                \quad \forall ~ y \in Y ~ \implies ~ \exists ~ x \in X ~ : ~ f(x) = y &&
+            \end{flalign*}
+            \item \textbf{injective (one-to-one)}
+            \begin{flalign*}
+                \quad \forall ~ x_1, x_1 \in X ~ : ~ f(x_1) = f(x_2) ~ \implies ~ x_1 = x_2 &&
+            \end{flalign*}
+            \item \textbf{bijective} $=$ surjective + injective 
+        \end{enumerate}
+
+        We will assume that $X$ and $Y$ are linear spaces over $F$.
+        Our first results provides neccessary conditions for the
+        existence of an inverse map of $f$.\\
+
+        \begin{theorem}\label{thm:isomorphic_lin_sps_1}
+            If $f: X \mapsto Y$ is bijective, then there exists
+            $g: Y \mapsto X$ such that $f \circ g = id_y$ and $g \circ f = id_x$.
+        \end{theorem}
+        \begin{proof}
+            \red{pg. 12, nb 1}
+        \end{proof}\
+
+        The converse of \cref{thm:isomorphic_lin_sps_1} provides a
+        sufficient condition for when such inverse map of $f$ exists.\\
+
+        \begin{theorem}\label{thm:isomorphic_lin_sps_2}
+            If $f: X \mapsto Y$ and $g: Y \mapsto X$ such that $f \circ g = id_Y$ and $g \circ f = id_X$,
+            then $f$ is a bijection.
+        \end{theorem}
+        \begin{proof}
+            \red{pg. 13, nb 1}
+        \end{proof}\
+
+        \begin{corollary}\label{thm:isomorphic_lin_sps}
+            Let $f: X \mapsto Y$, then
+            \begin{flalign*}
+                f \text{ is a bijection} \quad \iff \quad \uexists ~ f^{-1} ~ : ~ f \circ f^{-1} = id_Y, ~ f^{-1} \circ f = id_X &&
+            \end{flalign*}
+        \end{corollary}
+        \begin{proof}
+            Excercise that follows directly from \cref{thm:isomorphic_lin_sps_1} and \cref{thm:isomorphic_lin_sps_2}.
+        \end{proof}\
+        
+        \begin{definition}\label{def:isomporhic_lin_sps}
+            When there exists a linear bijection between $X$ and $Y$, we say that
+            $X$ and $Y$ are \textbf{isomorphic}.
+        \end{definition}
+
+        Now we may establish that every $n$-dimensional linear space over $F$
+        is isomorphic to $(F^n, F)$.
+
+        \begin{theorem}\label{thm:isomorphic_lin_sps}
+            If $\{ \vxf, \dots, \vxn \}$ is basis for linear space $(V, F)$,
+            then $(V, F)$ and $(F^n, F)$ are isomorphic.
+        \end{theorem}
+        \begin{proof}
+            \red{pgs. 13 and 14}
+        \end{proof}\
+
+        We refer to operator $T$ defined in the proof of \cref{thm:isomorphic_lin_sps}
+        as the \emph{coordinate transformation} giving us the relabeling of the coordinate
+        system under basis $B$. Moreover, we may conclude from our previous result
+        that $\Pl_n(F)$ is isomorphic to $F^{n+1}$; which we state concisely as $\Pl_n(F) \cong F^{n+1}$. \\
+
+        \begin{example}
+            Let $\chi = \{ \vect{1 \\ 1}, \vect{1 \\ -1\\}\}$ be a basis of $\R^2$.
+            Find the \emph{coordinate vector} of $\vx \in \R^2$ w.r.t. basis $\chi$.
+            \begin{solution}
+                \red{pg. 14... possible issues?}
+            \end{solution}
+        \end{example}
+    
+        \begin{remark}\label{rmk:existence_of_cord_vec}
+            Let $B = \{ \vxf, \dots, \vxn\}$ be a basis for $(V, F)$.
+            The coordinate transform $T: V \mapsto F^n$ is defined so that
+            for any $\vx \in V$
+            \begin{flalign*}
+                \quad T(\vx) =&~ T\bigg( \sumforall \al_i \vxi \bigg) := \sumforall \al_i \ei&& \\
+                \quad &~ T\bigg( \al_1 \vxf + \cdots + \al_j \vxj + \cdots + \al_n \vxn \bigg) := \al_1 \ef + \cdots + \al_j \ej + \cdots + \en \vxn && 
+            \end{flalign*} 
+            Above, we used the fact that 
+            \begin{flalign*}
+                \quad \vx \in V \implies \uexists ~ \al_1, \dots, \al_n \in F ~ : ~ \vx = \sumforall \al_i \vxi &&,
+            \end{flalign*}
+            which holds because $B$ is a basis. Since $B$ is a basis it must span all of $V$, also, each element
+            may be written as a linear combination of our basis vectors with a unique choice of weights. 
+        \end{remark}\
+
+        \begin{definition}\label{def:cord_vec_and_transform}
+            Every $n$-dimensional linear space $(V, F)$ with basis $\basisB$ is isomorphic
+            to $(F^n, F)$ under the \textbf{coordinate transform} $\cord{\cdot}{B}: V \mapsto F^n$
+            such that $\cord{\vv}{B} = \val$ where $\val = (\al_1, \dots, \al_n)$ is chosen so that
+            $\vv = \sumforall \al_i \vxi$.
+            We say that $\cord{\vv}{B}$ is the \textbf{coordinate vector} of $\vv$ relative to basis $B$.
+        \end{definition}\
+  
+              
+        In \cref{def:cord_vec_and_transform} the coordinate vector $\cord{\vv}{B}$ exists for all $\vv \in V$
+        because $\val \in F^n$ may be uniquely chosen according to \cref{rmk:existence_of_cord_vec}.\\
+
+        \begin{example}\label{ex:cord_vec_and_transform}
+            \begin{enumerate}
+                \item It $\basis{v}{n}$ and $\basis{u}{n}$ are bases of $(V, f)F$...\
+                \begin{solution}
+                    \red{TODO: finish pg. 15, 16 -- rmk. no. 2}
+                \end{solution}
+
+                \item \red{pg. 16, ex. 1}
+                \item \red{pg. 16, ex. 2 + related following remark}
+            \end{enumerate}
+        \end{example}\
+
+        \begin{example}
+            Let $\basis{v}{n}$ be a basis of $(\R^n, F)$ and $B \in F^{n \times n}$ defined as 
+            $B = \big[\vxf | \cdots | \vxn \big]$.
+            Let $T : \R^n \mapsto \R^n$ be defined by $A = \big[\ef | \cdots | \en \big]$, i.e.,
+            $T(\vv) = A\vv ~ \forall ~ \vv \in \R^n$.
+            What is the matrix of linear operator $T$ under the new basis $B$?
+
+            \begin{example}
+                Recall, part 1 of \cref{ex:cord_vec_and_transform}.
+                \begin{solution}
+                    \red{TODO: pg. 17, ex. 1}
+                \end{solution}
+            \end{example}
+        \end{example}\
+        
+        \begin{example}\label{ex:diff_op_matrix}
+            Let $D: \Pl_n(\R) \mapsto \Pl_{n-1}(\R) ~ : ~ D(p(x)) = p'(x)$.
+            Find the matrix representing the operator $D$.
+            \begin{solution}
+                \red{TODO: pg. 17, ex. 2}
+            \end{solution}
+        \end{example}\
+
+        The matrix representation of the differential operator $D$ in \cref{ex:diff_op_matrix}
+        depends on our choise of basis for the domain and co-domain. We made the problem "simple"
+        by using the standard bases.
+
+    \medskip
+
+    \subsection{Matrix of a Linear Operator}\label{sec:linop_matrix}
+        \medskip
+        
+        \td{
+            Pages 18 - 21 covers Section 3.3.2 of text: Matrix of a Linear Operator on General Spaces.
+            Low priority: make sense of notes and consider how this plans into the initial disscussion
+            in \cref{sec:lin_sps_and_subsps}
+        }\
+
+    \medskip
 
     \subsection{Linear Operator Equations}\label{sec:lin_op_eqtns}\
 
