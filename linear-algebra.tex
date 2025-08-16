@@ -1,6 +1,11 @@
 \documentclass[10pt]{article}
-
 \input{./preamble.tex}
+
+
+
+
+
+
 
 % ----------------- Document TITLE
 % -----------------------------------------------------------------
@@ -9,36 +14,36 @@
 \author{Daniel Henderson}
 \date{\today}
 
+
+
+
+
+
 % ------------------ DOCUMENT START
 % -----------------------------------------------------------------
 % ------------------
-\begin{document}
-
-\maketitle
-
-\begin{abstract}
+\begin{document} 
+\maketitle\begin{abstract}
     \noindent This manuscript serves as an aid to prepare for
     Michigan Technological University \emph{Linear Algebra}
     Material is presented in a similar fashion to Yang Yang's Fall 2024 instruction 
     of MA4430, which is based upon Mark Gockenbach's \emph{Finite Dimensional Linear Algebra
     Textbook}.
 \end{abstract}
+\newpage\tableofcontents\newpage
 
-\newpage
 
-% ------------------ TABLE OF CONTENTS
+
+
+
+
+
+% ------------------ SECTIONS
 % -----------------------------------------------------------------
 % ------------------
-\tableofcontents 
+\section{Introduction and Motivation}\label{ch:prelims}
 
-\newpage
-
-% ------------------ CHAPTER: INTRO
-% -----------------------------------------------------------------
-% ------------------
-\section{Introduction}\label{ch:intro}
-
-    \subsection{Fields}\label{sec:fields}
+    \subsection{Fields}\label{sec:prelims:fields}
         \begin{definition}\label{def:feild}
             Let $F$ be a nonempty set equipped with two binary operations,
             \emph{scalar addition} and \emph{scalar multiplication}, defined as
@@ -160,18 +165,27 @@
             Note that $-1 \neq 1$ fails to hold for all feilds, e.g.,
             Consider $\Z_2 = \{ 0, 1\}$, here $-1 \mod 2 \cong 1$. \
         \end{example}
+    
+    \medskip
+    
+    \subsection{Polynomial Interpolation}\label{sec:prelims:pinterp}
+
+    \subsection{Piecewise Continuous Polynomials}\label{sec:prelims:piecewise_continuous_polynomials}
+
+    \subsection{Galerkin Method}\label{sec:orth:galerkin}
 
 \newpage
 
 
 
-% ------------------ CHAPTER: Linear Spaces
-% -----------------------------------------------------------------
-% ------------------
+
+
+
 
 \section{Linear Spaces}\label{ch:lin_sps}
 
     \subsection{Spaces and Subspaces}\label{sec:lin_sps_and_subsps}
+        
         \begin{definition}\label{def:lin_sp}
             Let $F$ be a feild and $V$ be a nonempty set equipped with
             vector addition and scalar-vector multiplication defined as
@@ -285,12 +299,14 @@
             Let  $\{\vct{v_1}, \dots , \vct{v_n}\} \subset V$ be a basis, then we say the \textbf{dimension} of $V$ is
             $\dim V = n$.
         \end{definition}\
+        
         We are primarly concerned with finite dimensional vector spaces, however, \cref{def:basis} may be
         extended when $\nexists ~ \vct{v_1}, \dots , \vct{v_n} \in V ~ : ~ sp\{\vct{v_1}, \dots , \vct{v_n} \} = V$;
         such topics are disscussed in a graduate functional analysis course.\\
 
         \td{Conclude Section. Adding Homework 1 Questions and relevant questions that appears on past exams}
-    \newpage
+    
+    \medskip
     
     \subsection{Linear Operators}\label{sec:lin_ops}
 
@@ -595,31 +611,112 @@
 
 \newpage
 
-% ------------------ CHAPTER: INTRO
-% -----------------------------------------------------------------
-% ------------------
-\section{Introduction}\label{ch:intro}
 
 
 
 
 
 
+\section{Determinants and The Eigenvalue Problem}\label{ch:dets_and_eigs}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+    \subsection{Determinant Function}
+        
+        \subsubsection{Permutations}
     
+    \medskip
+
+    \subsection{Determinant Function Properties}
+
+    \subsection{Computing the Determinant}
+
+        \subsubsection{Co-Factor Expansion}
+
+        \subsubsection{Cramer's Rule}
+
+    \medskip
+
+    \subsection{Eigenvalues and the Characteristic Polynomial}
+
+        \subsubsection{Eigenvalues of Matrices}
+
+        \subsubsection{Eigenvalues of Linear Operators}
+
+    \medskip
+
+    \subsection{Diagonalization}
+
+    \medskip
+
+\newpage
+
+
+
+
+
+
+
+\section{Jordan Conanical Form}\label{ch:jcf}
+
+    \subsection{Jordan Form}
+
+\newpage
+
+
+
+
+
+
+
+\section{Orthoganality and Best Approximations}\label{ch:orth}
+
+    \subsection{Norms and Inner-Products}\label{sec:orth:norms_and_innerprods}
+
+    \subsection{Orthogonality}\label{sec:orth:def}
+
+        \begin{remark}\red{
+            Material follows \cref{sec:orth:adjoint} in the textbook, but
+            we present a disscussion of orthoganility first to simplify our
+            arguments to follow.
+        }\end{remark}\ 
+        
+    \medskip
+
+    \subsection{Adjoint Linear Operator}\label{sec:orth:adjoint}
+
+    \subsection{Projection Theorem}
+
+    \subsection{Gram Schmidt Process}
+
+    \subsection{Orthogonal Compliments}
+
+    \subsection{Fundamental Subspaces of Inner-Product Spaces}
+
+    \subsection{Complex Inner-Product Spaces}    
+
+        \subsubsection{Examples and Applications}
+
+        \subsubsection{Orthoganality}
+
+        \subsubsection{Adjoint Linear Operator}
+    
+    \medskip
+
+    \subsection{Spectral Theory}\label{sec:spectral_theory}
+
+        \subsubsection{Symmetric Matrices}
+
+        \subsubsection{Hermitian Matrices}
+    
+    \medskip
+
+\newpage
+
+
+
+
+
+
+\section{Singular Value Decomposition}
 
 
 
@@ -628,42 +725,4 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-% ------------------ END DOCUMENT
-% -----------------------------------------------------------------
-% ------------------    
 \end{document}
