@@ -1,6 +1,6 @@
 % ================== PACKAGES ==================
 \usepackage{geometry}
-\geometry{letterpaper, margin=0.5in}
+\geometry{letterpaper, margin=1in}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{multicol}
@@ -101,7 +101,7 @@
   {\end{proof}}
 
 % ================== MATH SHORTCUTS ==================
-% Common Sets
+% -- Sets
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
@@ -110,21 +110,29 @@
 \newcommand{\Pl}{\mathbb{P}}
 \newcommand{\Ll}{\mathcal{L}}
 
-% Misc
-\newcommand{\uexists}{\exists\,!~}
-\newcommand{\ol}{\overline}
-
-% Common Summations
+% -- Summations
 \newcommand{\sumforall}{\sum_{\forall i}}
 \newcommand{\sumfor}[1]{\sum_{\forall #1}}
 
-% Linear Algebra
+% -- Misc
+\newcommand{\uexists}{\exists\,!~}
+\newcommand{\ol}{\overline}
+\DeclareMathOperator{\ind}{index}
+\DeclareMathOperator{\crit}{crit}
+\DeclarePairedDelimiter\ip{\langle}{\rangle}
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+
+
+% ================== Linear Algebra ================== 
 \newcommand{\matr}[1]{\begin{pmatrix}#1\end{pmatrix}}
 \newcommand{\vect}[1]{\begin{bmatrix}#1\end{bmatrix}}
 \newcommand{\vct}[1]{\bm{#1}}
+\newcommand{\basisB}{B = \{ \vxf, \dots, \vxn\}}
+\newcommand{\basis}[2]{\{\vct{#1}_1, \dots, \vct{#1}_{#2}\}}
 \newcommand{\transp}{^{\mathsf{T}}}
 
-% -- vectors
+% -- Vectors
 \newcommand{\vecu}{\vct{u}}
 \newcommand{\vecv}{\vct{v}}
 \newcommand{\vecw}{\vct{w}}
@@ -140,10 +148,15 @@
 \newcommand{\vaf}{\vct{a_1}}
 \newcommand{\vai}{\vct{a_i}}
 \newcommand{\vaj}{\vct{a_j}}
+\newcommand{\val}{\vct{\alpha}}
 \newcommand{\van}{\vct{a_n}}
 \newcommand{\vecs}{\{\vct{v_1}, \dots, \vct{v_n}\}}
+\newcommand{\ef}{\vct{e_1}}
+\newcommand{\ej}{\vct{e_j}}
+\newcommand{\ei}{\vct{e_i}}
+\newcommand{\en}{\vct{e_n}}
 
-% -- scalars
+% -- Scalars
 \newcommand{\aij}{a_{i,j}}
 \newcommand{\ea}[2]{a_{#1,#2}}
 \newcommand{\e}{\epsilon}
@@ -153,28 +166,29 @@
 \newcommand{\be}{\beta}
 \newcommand{\gam}{\gamma}
 
-% Common Operators
-\DeclarePairedDelimiter\ip{\langle}{\rangle}
-\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+% -- Operators
 \newcommand{\zero}{\mathbf{0}}
 \newcommand{\ident}{\mathbf{I}}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\detm}{det}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\nullity}{nullity}
-\DeclareMathOperator{\ind}{index}
-\DeclareMathOperator{\crit}{crit}
+\newcommand{\cord}[2]{[ #1 ]_{#2}}
 
-% Common Linear Maps
-\newcommand{\lmapXtoY}{L:X \to Y}
-\newcommand{\lmapFntoFm}{L:F^n \to F^m}
+
+% -- Maps
+\newcommand{\LmapXtoY}{L:X \to Y}
+\newcommand{\LmapFntoFm}{L:F^n \to F^m}
+\newcommand{\MmapXtoY}{M:X \to Y}
 \newcommand{\OmegaBar}{\overline{\Omega}}
 
-% Block Matrices
+% -- Block Matrices
 \newcommand{\blockmat}[2]{\begin{pmatrix} #1 & #2 \end{pmatrix}}
 \newcommand{\augmatr}[2]{\left(\begin{array}{#1|#1}#2\end{array}\right)}
 \newcommand{\bmfour}[4]{\left( \begin{array}{c|c} #1 & #2 \\ \hline #3 & #4 \end{array} \right)}
 \newcommand{\blockvect}[2]{\begin{bmatrix} #1 \\ #2 \end{bmatrix}}
+
+
 
 % ================== Text Colors and Box Color Environments ==================
 \newcommand{\td}[1]{\todo[inline, color=red!20, size=\small]{#1}}
