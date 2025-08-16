@@ -91,21 +91,21 @@
             \begin{enumerate}
                 \item $\uexists 0 \in F ~ : ~ \alpha \cdot 0 = 0 ~ \forall ~ \alpha \in F$\\
                     \red{Let $0, z \in F$ both be additive identities, then
-                    $$
-                        \begin{cases*}
+                    \begin{flalign*}
+                        \quad \begin{cases*}
                             z + 0 = z \\
                             0 + z = 0
-                        \end{cases*}.
-                    $$\
+                        \end{cases*}. &&
+                    \end{flalign*}
                     But note $z + 1 = 1 + z$, so, $z = z \cdot 0 = 0 \cdot z = 0$.}
                 \item $\uexists 1 \in F ~ : ~ \alpha \cdot 1 = \alpha ~ \forall ~ \alpha \in F$\\
                     \red{Let $1, 1' \in F$ both be multiplicative identities, then
-                    $$
-                    \begin{cases*}
+                    \begin{flalign*}
+                        \quad \begin{cases*}
                         1' \cdot 1 = 1' \\
                         1 \cdot 1' = 1
-                    \end{cases*}.
-                    $$\
+                        \end{cases*}.&&
+                    \end{flalign*}
                     But note $1' \cdot 1 = 1 \cdot 1'$, so, $1' = 1' \cdot 1 = 1 \cdot 1' = 1$.}
                 \item $\uexists -\alpha$ for each $\alpha \in F ~ : ~ -\alpha + \alpha = 0$ 
                 \item $\uexists \alpha^{-1}$ for each $\alpha \in F \setminus \{ 0 \} ~ : ~ \alpha^{-1} \cdot \alpha = 1$ 
@@ -194,29 +194,34 @@
                 \item $(\alpha, \vct{u}) \in F \times V \mapsto \alpha \vct{v} \in V$. \
             \end{itemize}
             We that $(V, F)$ is a \textbf{linear space} (or that $V$ is linear space over $F$) when
-            $\forall ~ \vct{u}, \vct{v}, \vct{w} \in V$ and $\al, \be \in F$
             \begin{enumerate}
-                \item $\vct{u}\in V \implies$ \begin{flalign*}
-                    \begin{cases*}
-                        \exists ~ \vct{0} \in V ~ : ~ \vct{u} + \vct{0} = \vct{u}  & \text{(existence of additive identity)}\\
-                        \exists ~ \vct{-u} \in V ~ : ~ \vct{u} + \vct{-u} = \vct{0}& \text{(existence of additive inverse)}
-                    \end{cases*}.
+                \item $\vct{u}\in V$ \begin{flalign*}
+                    \implies ~\begin{cases*}
+                        \exists ~ \vct{0} \in V ~ : ~ \vct{u} + \vct{0} = \vct{u}  & \text{(existence of additive identity)} \\
+                        \exists ~ \vct{-u} \in V ~ : ~ \vct{u} + \vct{-u} = \vct{0}& \text{(existence of additive inverse)} 
+                    \end{cases*}. &&
                 \end{flalign*}
-                \item $\vct{u}, \vct{v} \in V \implies$
+                \item $\vct{u}, \vct{v} \in V$
                 \begin{flalign*}
-                    \begin{cases}
+                    \implies ~\begin{cases}
                         \vct{u} + \vct{v} = \vct{v} + \vct{u}& \text{(commutative prop. of vec. addition)}\\
                         (\vct{u} + \vct{v}) + \vct{w} = \vct{v} + (\vct{u} + \vct{w})& \text{(associative prop. of vec. addition)}
-                    \end{cases}.
+                    \end{cases}. &&
                 \end{flalign*}
-                \item $\vct{u}\in V, \al \in F ~ \implies ~ \al (\be\vct{u}) = (\al \be)\vct{u}$ \hspace{1.12in} (associative prop of scalar-vec. multiplication)
-                \item $\vct{u} \in V \implies 1 \cdot \vct{u} = \vct{u}$ s.t. $1\in F$ is the multiplicative identity.
-                \item  $\vct{u}, \vct{v} \in V \implies$ distributivity of scalars over vector addition, i.e.,
+                \item $\vct{u}\in V, \al \in F$
                 \begin{flalign*}
-                    \begin{cases}
+                    \implies \al (\be\vct{u}) = (\al \be)\vct{u} &\text{\hspace{1.in} (associative prop of scalar-vec. multiplication)} &&
+                \end{flalign*}
+                \item $\vct{u} \in V$
+                \begin{flalign*}
+                    \implies 1 \cdot \vct{u} = \vct{u} \text{ where $1$ is the multiplicative identity of $F$.} &&
+                \end{flalign*}
+                \item  $\vct{u}, \vct{v} \in V$
+                \begin{flalign*}
+                    \implies \begin{cases}
                         \al(\vct{u} + \vct{v}) = \al\vct{v} + \al\vct{u} \\
-                        (\vct{u} + \vct{v})\al = \vct{v}\al + \vct{u}\al \\
-                    \end{cases}
+                        (\vct{u} + \vct{v})\al = \vct{v}\al + \vct{u}\al 
+                    \end{cases} \text{\hspace{0.45in}(distributivity of scalars over vector addition)} &&
                 \end{flalign*}
             \end{enumerate}
         \end{definition}\
@@ -258,9 +263,9 @@
         \begin{definition}\label{def:span_space}
             The \textbf{span space} of $\vct{v_1}, \dots , \vct{v_n} \in V$ is the set of all linear combinations
             of $\vct{v_1}, \dots , \vct{v_n}$, i.e., 
-            $$
-                sp\{ \vct{v_1}, \dots , \vct{v_n}\} = \{ \sum_{i=1}^n \al_i \vct{v_i} ~|~ \forall ~\al_i \in \R : 1 \leq i \leq n \}
-            $$
+            \begin{flalign*}
+                sp\{ \vct{v_1}, \dots , \vct{v_n}\} = \{ \sum_{i=1}^n \al_i \vct{v_i} ~|~ \forall ~\al_i \in \R : 1 \leq i \leq n \} &&
+            \end{flalign*}
         \end{definition}\
 
         \begin{theorem}\label{thm:subsp_span}
@@ -312,7 +317,7 @@
 
     \begin{definition}\label{def:lin_op}
         Let $X$ and $Y$ be linear spaces over $F$,
-        then $\lmapXtoY$ (i.e., $L$ maps $X$ into $Y$) is a \textbf{linear operator} if
+        then $\LmapXtoY$ (i.e., $L$ maps $X$ into $Y$) is a \textbf{linear operator} if
         \begin{flalign*}
             (1) & \quad L(\vecu + \vecv) = L(\vecu) + L(\vecv) \quad \forall ~ \vecu, \vecv \in X &&\\
             (2) & \quad L(\al \vecu) = \al L(\vecu) \quad \forall ~ \vecu, \vecv \in X &&
@@ -320,7 +325,7 @@
     \end{definition}\
 
     \begin{remark}
-        To prove $\lmapXtoY$ is a linear operator we may check that $(1)$ and $(2)$ of \cref{def:lin_op}
+        To prove $\LmapXtoY$ is a linear operator we may check that $(1)$ and $(2)$ of \cref{def:lin_op}
         hold independently, or, it's sufficient to show
         \begin{flalign*}
             L(\al\vecu + \be\vecv) = \al L(\vecu) + \be L(\vecv) \quad \forall ~ \vecu, \vecv \in X, ~\al, \be \in F. &&
@@ -382,7 +387,7 @@
     \end{example}
 
     \begin{theorem}
-        Let $X$ and $Y$ be linear spaces over $F$ and $\lmapXtoY$ be linear, then 
+        Let $X$ and $Y$ be linear spaces over $F$ and $\LmapXtoY$ be linear, then 
         \begin{flalign*}
             \forall ~ \al_1, \dots, \al_2 \in F, ~ \vecu_1, \dots, \vecu_n \in X, \quad L\bigg(\sumforall \al_i \vecu_i \bigg) = \al_i \sumforall L(\vecu_i) &&
         \end{flalign*}
@@ -391,7 +396,7 @@
         TODO; ref notes. This is a great instance of strong induction being the prefered argument instead of traditional weak induction.
     \end{proof}\
     
-    Linear operator $\lmapXtoY$ is a \emph{function} in the elementary 
+    Linear operator $\LmapXtoY$ is a \emph{function} in the elementary 
     sense, however, we say $L$ is an operator, map, or transformation
     because often the elements of the domain $X$ and codomain $Y$ are functions themselves.\\
 
@@ -431,7 +436,7 @@
     }\end{proof}\
 
     \begin{prop}\label{prop:linop_maps_0to0}
-        Let $\lmapXtoY$ be linear and $\zv_X$ and $\zv_Y$ denote the additive identities of $X$ and $Y$ resp., then 
+        Let $\LmapXtoY$ be linear and $\zv_X$ and $\zv_Y$ denote the additive identities of $X$ and $Y$ resp., then 
         $L(\zv_X) = \zv_Y$.
     \end{prop}
     
@@ -493,9 +498,7 @@
             \quad (\ea{1}{1}, \ea{2}{1}, \dots, \ea{m}{1}), ~ \dots ~ (\ea{1}{j}, \ea{2}{j}, \dots, \ea{m}{j}) 
                 ~ \dots ~ (\ea{1}{n}, \ea{2}{n}, \dots, \ea{m}{n}). &&
         \end{flalign*}
-    \end{definition}
-
-    \newpage 
+    \end{definition}\
 
     \begin{remark}\label{rmk:matrix_def}
         By the def. of an $m \times n$ matrix $A$ (\ref{def:matrix}), it follows that\
@@ -519,7 +522,7 @@
         $
         then we define the \textbf{matrix-vector} product as
         \begin{flalign*}
-            A \vx ~ := ~ \sum_{j = 1}^n (\vct{x})_j \vaj  ~ = ~ \sumfor{j}x_j \vaj, &&
+            \quad A \vx ~ := ~ \sum_{j = 1}^n (\vct{x})_j \vaj  ~ = ~ \sumfor{j}x_j \vaj, &&
         \end{flalign*}
         i.e., $A \vx$ is a linear combination of the column vectors of $A$ with the components of $\vx$ chosen as the weights.
     \end{definition}\
@@ -528,7 +531,7 @@
         Since addition and scalar-vector multiplication are defined componentwise,
         the $i$th-component of $A \vx \in F^m$ may be written as
         \begin{flalign*}
-            (A \vx)_i ~ = ~ &\bigg( \sumfor{j} x_j \vaj \bigg)_i ~ = ~ \sumfor{j} x_j \ea{i}{j} ~ = ~ \sumfor{j} \ea{i}{j} x_j
+            \quad (A \vx)_i ~ &= ~ \bigg( \sumfor{j} x_j \vaj \bigg)_i ~ = ~ \sumfor{j} x_j \ea{i}{j} ~ = ~ \sumfor{j} \ea{i}{j} x_j
                 ~ = ~ \bigg( \sumfor{j} \vaj x_j  \bigg)_i 
                 ~\text{ for }~ i = 1, \dots, n &&\\
             &\implies A \vx = ~ = ~ \sumfor{j}x_j \vaj ~ = ~ \sumfor{j} \vaj x_j. &&
@@ -536,7 +539,7 @@
     \end{remark}
 
     \begin{theorem}
-        Let $F$ be a feild and suppose $A \in F^{m \times n}$, then $\lmapFntoFm$ defined by $L(\vx) = A \vx$
+        Let $F$ be a feild and suppose $A \in F^{m \times n}$, then $\LmapFntoFm$ defined by $L(\vx) = A \vx$
         is a linear operator.
     \end{theorem}
     \begin{proof}
@@ -585,13 +588,82 @@
     
     \subsection{Linear Operator Properties}\label{sec:linop_props}\
 
-        \subsubsection{Linear Spaces of Linear Operators}\label{sec:linop_props:lin_spaces}
+        \begin{definition}\label{def:space_of_linops}
+            Let $X, Y$ be linear spaces over $F$, then $\Ll(X,Y)$ denotes
+            the \textbf{linear space of linear operators} mapping $X$ to $Y$. 
+        \end{definition}\
 
-        \subsubsection{The Matrix of a Linear Operators}\label{sec:linop_props:matrices}
+        Now we aim to prove $\Ll(X,Y)$ is indeed a linear space.\
 
-        \subsubsection{Spanning Sets and Bases}\label{sec:linop_props:bases}
+        \begin{lemma}\label{lem:linop_props:closure}
+            Let $X, Y$ be linear spaces over $F$.
+            \begin{enumerate}
+                \item If $\LmapXtoY$ is linear and $\al \in F$, then $\al L$ is linear.
+                \item If $\LmapXtoY$ and $\MmapXtoY$ are linear, then $L + M$ is linear.
+            \end{enumerate}
+        \end{lemma}
+
+        \begin{proof}
+            \blue{Here w.a.t. demonstrate the closure of the set of linear operators $\Ll(X,Y)$.}
+            \red{TODO, ref. pg. 8, nb. 1}
+        \end{proof}\ 
     
-        \subsubsection{The Matrix Transpose}\label{sec:linop_props:matrix_transpose}
+        \begin{theorem}\label{lem:linop_props:linop_sp}
+            Let $X, Y$ be linear spaces over $F$, then $\Ll(X,Y)$ is a linear space.
+        \end{theorem}
+        \begin{proof}
+            Follows directly from \cref{lem:linop_props:closure}
+        \end{proof}\
+
+        Let $A \in F^{m \times n}$, then w.a.t.s $\uexists !$ linear $\LmapFntoFm$
+        defined by $L(\vx) = A \vx$. In particular, when $\vx = \ej \in F^n$ then
+        \begin{flalign*}
+            \quad A \vx = A \ej = \sumforall (\ej)_j\vai
+                = 0 \cdot \vaf + \dots + 1\cdot \vaj + \dots + 0 \cdot \van
+                = \vaj.&&
+        \end{flalign*}
+
+        Therefore, it ought to be that a linear operator $L$ of matrix $A$ must satisisfies
+        $L(\ej) = \vaj$ for all $j = 1, \dots, n$;
+        i.e., $L$ maps basis vectors of $F^n$ to the columns of $A$. 
+        \todo{consider formalizing statement as the converse of \cref{sec:linop_props:existence_and_uniqueness}}
+
+        \begin{theorem}[Matrix of a Linear Operator]\label{sec:linop_props:existence_and_uniqueness}
+            Let $\LmapFntoFm$ be linear, then $\uexists ~ A \in F^{m \times n}$ 
+            such that $T(\vx) = A \vx ~ \forall ~ \vx \in F^n$.
+        \end{theorem}
+        \begin{proof}
+            \red{TODO: pg. 9, nb. 1}
+        \end{proof}\
+
+        \begin{example}\label{ex:linop_props}
+            Find the matrix representing the linear operators:
+            \begin{enumerate}
+                \item Let $T : \R^2 \mapsto \R^2$ be a reflection about x-axis.
+                \red{TODO: pg. 10, nb. 1}
+                \item Let $T : \R^2 \mapsto \R^2$ be a rotation of $\theta$ degrees
+                in the counter-clockwise-direction.
+                \red{TODO: pg. 10, nb. 1 (also, add prev. similar example here)}
+            \end{enumerate}
+        \end{example}\
+
+        \td{Page 106 Excercises 8 through 12}
+
+        \begin{definition}\label{def:matrix_transpose}
+            Let $A \in F^{m \times n}$, then we define $A^T \in F^{n \times m}$
+            such that
+            \begin{flalign*}
+                \quad (A^T)_{i, j} = a_{j, i} = (A)_{j, i} ~ \forall ~ i = 1, \dots, n
+                    \text{ and } j = 1, \dots, m &&
+            \end{flalign*}
+            and we say that $A^T$ is the \textbf{transpose} of $A$.
+        \end{definition}\ 
+
+        As we'll see, in particular spaces, it's often simplest to understand the
+        action of linear operation $L$ by investigating the transpose of the corresponding
+        linear operator.
+
+    \medskip
 
     \newpage
 
