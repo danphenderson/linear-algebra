@@ -1207,12 +1207,13 @@
             
             In summary,
             \begin{flalign*}
-                &T \text{ satisfies the uniqueness property }&&\\
-                ~ &\iff ~ \uexists ~ \vx \in X ~ : ~ T(\vx) = \vu, ~ \forall ~ \vu \in U &&\\
-                &T \text{ satisfies the existence property }&&\\
-                ~ &\iff ~ \exists ~ \vx \in X ~ : ~ T(\vx) = \vu, ~ \forall ~ \vu \in U. &&
+                \quad &T \text{ satisfies the existence property }&&\\
+                ~ &\iff ~ \exists ~ \vx \in X ~ : ~ T(\vx) = \vu, ~ \forall ~ \vu \in U. &&\\
+                \quad &T \text{ satisfies the uniqueness property }&&\\
+                ~ &\iff ~ \uexists ~ \vx \in X ~ : ~ T(\vx) = \vu, ~ \forall ~ \vu \in U
+                ~ \iff ~ \ker(L) = \{\zero\}
+                ~ \iff ~ nullity(L) = 0 &&
             \end{flalign*}
-            
         \medskip
     \medskip 
 
@@ -1267,7 +1268,34 @@
             
     \subsection{Fundamental Theorem of Finite Dimensional Linear Algebra}\label{sec:ftola}
 
+        We a.t.s.
+        \begin{flalign*}
+            \quad nullity(L) = 0 ~ \iff ~ \rank(L) = n ~ \iff ~ \dim(X) = n, &&
+        \end{flalign*}
+        the last step before we arrive at the \emph{Fundamental Theorem of Linear Algebra}.\\
+
+        \begin{theorem}\label{thm:ftola}
+            Let $\LmapXtoU$ be linear and $\dim(X) < \infty$,
+            then $\rank(L) + \nullity(L) = \dim(X)$.
+        \end{theorem}
+        \begin{proof}\red{
+            pg. 37
+        }
+        \end{proof}
+
+        \red{complete proof of thm and ex.'s on pg. 38}
+
         \subsubsection{Inverse of a Linear Operator}
+        
+
+
+
+
+
+
+
+
+
 
         \subsubsection{Inverse of a Square Matrix}
 
