@@ -409,7 +409,7 @@
         \item the composition $M \circ L : X \mapsto Y$ is well defined 
         \begin{flalign*}
             & \quad \iff ~ R(L) = \text{dom}(M) && \\
-            & \quad \iff ~ L \text{ maps } X \text{ onto all of } && \\
+            & \quad \iff ~ L \text{ maps } X \text{ onto all of } Y && \\
             & \quad \iff ~ L \text{ surjective} &&
         \end{flalign*}
     \end{enumerate}
@@ -660,6 +660,8 @@
         action of linear operation $L$ by investigating the transpose of the corresponding
         linear operator.
 
+        \td{More to }
+
     \medskip
 
     \medskip
@@ -822,16 +824,396 @@
         \medskip
         
         \td{
-            Pages 18 - 21 covers Section 3.3.2 of text: Matrix of a Linear Operator on General Spaces.
-            Low priority: make sense of notes and consider how this plans into the initial disscussion
-            in \cref{sec:lin_sps_and_subsps}
+            Pages 18 - 21 covers Section 3.3.2 of text, pg.s 101-103: Matrix of a Linear Operator on General Spaces.
+            - Low priority: make sense of notes in \cref{sec:lin_sps_and_subsps}
+            - Add dissucussion regarding the representation of spanning sets and basis with linear operators.
+            - Consider moving transpose definition to this section.
         }\
+
+        \begin{theorem}[Extension Thm.]\label{thm:extending_spanning_sets}
+            Let $(X, F)$ be a finite dimensional linear space and $\basis{x}{k} \subset X$
+            be linearly independent, then
+            \begin{flalign*}
+                \quad \begin{cases}
+                sp(\basis{x}{k}) = X \quad \implies \quad \basis{x}{k} \text{ is a basis}\\
+                sp(\basis{x}{k}) \neq  X \quad  \implies \quad \exists~\vi{u}{k+1}, \dots,\vi{u}{n} ~ : ~ \{\vi{u}{1}, \dots,\vi{u}{k}, \vi{u}{k+1}, \dots, \vi{u}{n}\} \text{ is a basis}
+                \end{cases} &&
+            \end{flalign*}
+        \end{theorem}
+        \begin{proof}
+            Proof may have never been re-written.. as I recall it being really well stated. Find handout.
+        \end{proof}
 
     \medskip
 
+    \newpage
+
     \subsection{Linear Operator Equations}\label{sec:lin_op_eqtns}\
+        Throughout \cref{sec:lin_op_eqtns} assume that $(X, F)$ and $(Y, F)$ are linear spaces.
+
+        \begin{definition}\label{def:lin_op_equation}
+            Let $\LmapXtoU$ be linear, then the corresponding \textbf{linear operator equation} is
+            $L(\vx) = \vu$ and we say it's: 
+            \begin{itemize}
+                \item \textbf{homogenous} if $\vu = \zero$
+                \item \textbf{inhomogenous} if $\vu \neq \zero$
+            \end{itemize}
+        \end{definition}
+
+        \begin{definition}\label{def:kernal_range}
+            Let $\LmapXtoU$, then we define
+            \begin{itemize}
+                \item $\ker(L) := \{ \vx \in X ~|~ L(\vx) = \zero\}$
+                \item $R(L) = \{ \vu \in U ~|~ \vu = L(\vx), ~ \forall~x \in X \}$,
+            \end{itemize}
+            i.e., the \textbf{kernal} of $L$ and the \textbf{range} of $L$ resp.
+        \end{definition}
+
+        \begin{theorem}\label{thm:ker_range_subspaces}
+            Let $\LmapXtoU$ be linear, then
+            \begin{enumerate}
+                \item $\ker(L)$ is a subspace of $X$ over $F$
+                \item $R(L)$ is a subspace of $U$ over $F$
+            \end{enumerate}
+        \end{theorem}
+        \begin{proof}
+            Note, by \cref{prop:linop_maps_0to0}, $L(\zero_X) = \zero_U$ where, 
+            $\zero_X \in X$ and $\zero_U \in U$ are the additive identites of $X$ and $U$ respectively.
+            Consequently, property 1 of the subspace \cref{def:lin_subsp} is satisfied for both $\ker(L)$ and $R(L)$.\
+
+            It r.t.s. closure for both the kernal and range of $L$. Observe 
+            \begin{flalign*}
+                \quad \vu, \vv \in \ker(L), ~\al, \be \in F  \implies  L(\al \vu + \be \vv) &= L(\al \vu) + L(\be \vv) &&\\
+                \quad &=\al L(\vu) + \be L( \vv) &&\\
+                \quad &= \al \zero_U + \be \zero_U &&\\
+                \quad &= \zero_U.&&
+            \end{flalign*}
+            Similarly, observe that the range of $L$ is closed under vector addition
+            \begin{flalign*}
+                \quad \vu, \vv \in R(L)  &\implies ~ \exists ~ \vx, \vy \in X ~:~ L(\vx) = \vu, ~L(\vy) = \vv &&\\ 
+                \quad &\implies ~ \vu + \vv = L(\vx) + L(\vy) = L(\vx + \vy) &&
+            \end{flalign*}
+            and since $\vx \in X$ and $\vy \in X$, by the closure of $X$,
+            $\vx + \vy \in X$; thus, $L(\vx + \vy)\in R(L)$.
+            \red{TODO: demonstrate scalar-vec. multiplication closure for $R(L)$, ref. pg. 22, nb. 1}
+        \end{proof}\   
+
+        \subsubsection{Homogenous Equations}\label{sec:linop_eqtn_homogenous}
+            \begin{remark}
+                Since $L(\zero) = \zero$ for all linear operators $\LmapXtoU$, it follows that the
+                homogenous equation corresponding to $L$ always has atleast one solution,
+                namely, the zero vector in $X$. We refer to all other solutions as
+                \emph{nontrival}.
+            \end{remark}\ 
+
+            \begin{proposition}\label{prop:linop_soln_set_sizes}
+                Let feild $F$ have infinitely many elements,
+                then the homogenous equation $L(\vx) = \zero$ has
+                either exactly one solution or it has infinitely many solutions.
+            \end{proposition}
+            \begin{proof}
+                \red{pg. 22, prop 1}
+            \end{proof}\ 
+
+            We've shown that the homogenous equation corresponding to a linear operator $L$
+            always has a solution, this need not be the case for the inhomogenous equation
+            corresponding to $L$ (as shown in \cref{ex:linop_eqtn_inhomogenous})
+
+        \medskip
+
+        \subsubsection{Inhomogenous Equations}\label{sec:linop_eqtn_inhomogenous}
+            
+            \begin{example}\label{ex:linop_eqtn_inhomogenous}
+                Let $A = \matr{1 & 2\\ 1 & 2\\ 1 & 2\\ } \in \R^{3 \times 2}$ define
+                $L: \R^2 \mapsto \R^3$ by $L(\vx) = A\vx$.
+                Consider $L(\vx) = \vb$, for what values of $\vb$ does the inhomogenous
+                corresponding to $L$ have a solution?
+                \begin{solution}\red{
+                    Observe,
+                    \begin{flalign*}
+                        \vx \in \R^2 ~ : ~ \vx = \vect{x_1 \\ x_2} \implies A\vx &= \matr{1 & 2\\ 1 & 2\\ 1 & 2\\ } \vect{x_1 \\ x_2}
+                            = x_1\vect{1 \\ 1\\ 1\\} + x_2\vect{2 \\ 2\\ 2\\} = x_1\vect{1 \\ 1\\ 1\\} + 2x_2\vect{1 \\ 1\\ 1\\}  &&\\
+                        &= (x_1 + 2x_2)\vect{1 \\ 1\\ 1\\} &&\\
+                        \therefore ~\text{$L(\vx)$ is a scalar multiple of $(1,1,1)$} ~ &\iff ~ R(L) = sp\{(1,1,1)\} &&\\
+                        &\iff L(\vx) = \vb \text{ has a solution iff } \vb \in R(L) &&
+                    \end{flalign*}
+                }
+                TODO: pg. 24, ex. $\vb = (1, 2, 1)$...
+                \end{solution}
+            \end{example}\
+
+            \begin{proposition}
+                Let $\hat{\vx}$ be a solution to $L(\vx) = \vu$ and $y \in \ker(L)$,
+                then $\hat{\vx} + \vy$ is a solution to $L(\vx) = \vu$.
+            \end{proposition}
+            \begin{proof}
+                \red{pg. 24, prop 1}
+            \end{proof}\
+
+            \begin{proposition}
+                Let $\hat{\vx}_1$ and $\hat{\vx}_2$ be two solutions to $L(\vx) = \vu$,
+                then $\hat{\vx}_1 - \hat{\vx}_2 \in \ker(L)$. 
+            \end{proposition}
+            \begin{proof}
+                \red{pg. 24, prop 2}
+            \end{proof}\
+
+            \begin{example}\
+                \begin{enumerate}
+                    \item \red{pg. 24, consider adding last example}
+                    \item \red{pg. 25, consider adding example}
+                \end{enumerate}
+            \end{example}
+
+            \begin{definition}\label{def:null_and_col_spaces}
+                Let $(X, F)$ and $(U, F)$ are finite dimenstional linear spaces,
+                say $\dim(X) = n$ and $\dim(U) = m$, and $\LmapXtoU$ be linear, then $\uexists ~A \in F^{m \times n}$
+                which allows us to extend \cref{def:kernal_range} so that
+                \begin{flalign*}
+                    \quad &\ker(L) = \{ \vx \in \R^n ~ | ~ A\vx = \zero \} := null(A) &&\\
+                    \quad &R(L) = \{ A \vx ~ | ~ \vx \in \R^n\} := col(A) &&
+                \end{flalign*}
+                i.e., we refer to the kernal of $L$ as the \textbf{null space} of $A$ and the range of $L$ as the \textbf{column
+                space} of $A$.
+            \end{definition}
+
+        \medskip
+
+        \subsubsection{General Solutions}\label{sec:linop_eqtns_general_solns}
+            \begin{definition}\label{def:direct_sum}
+                Let $(U, F)$ be a linear space, and let $S, T$ by two subsets of $U$.
+                The \textbf{direct sum} of $S$ and $T$ is the set $ S + T = \{ s + t ~ | ~ s \in S, t \in T\}$.
+                If $S$ is a singleton set, e.g. $S = \{ \vx \}$, then we write $\vx + T$ instead of $\{ \vx \} + T$                
+            \end{definition}\ 
+
+            \begin{theorem}
+                Let $(V, F)$ and $(W, F)$ be supspaces of $(U, F)$, then
+                $(V + W, F)$ is a subspace of $(U, F)$. 
+            \end{theorem}
+            \begin{proof}
+                \red{todo: pg. 26}
+            \end{proof}\
+
+            \begin{theorem}[General Solution]\label{thm:linop_eqtn_general_solution}
+                Let $\hat{\vx} \in X$ satisfy $L(\hat{\vx}) = \vu$, then
+                the set of all solutions to $L(\hat{\vx}) = \vu$ is $\hat{\vx} + \ker(L)$
+            \end{theorem}
+            \begin{proof}
+                \red{todo: pg. 27}
+            \end{proof}\
+
+            \begin{remark}
+                Let $\basis{u}{ker}$ be a basis for $\ker(L)$, then the \emph{general solution}
+                of $L(\vx) = \vu$ is the set
+                \begin{flalign*}
+                    \quad \hat{\vx} + \ker(L) & = \hat{\vx} + sp\basis{u}{k} &&\\
+                    \quad & = \{\hat{\vx} + \sumfor{j} \al_j \vui ~ | ~ \forall ~ \al_1, \dots, \al_k \in F \}.
+                \end{flalign*}
+                Often we drop set notation and say that $L(\vx) = \vu$, for all choices of scalars
+                $\al_1, \dots, \al_k \in F$, when
+                \begin{flalign*}
+                    \quad \vx ~ = ~ \hat{\vx} + \al_1 \vuf + \cdots + \al_k \vuk &&
+                \end{flalign*}
+            \end{remark}\
+
+            \begin{example}\label{ex:general_solutions_linop_eqtns}\
+                \begin{enumerate}
+                    \item Let $T : \R^3 \mapsto \R^3$ and consider $T(\vx) = \vb$.
+                    Suppose $\begin{cases*}
+                        \hatvx = (1, 2, 3) \text{ is a solution }\\
+                        \ker(T) = sp\{(1, 2, 1)\} 
+                    \end{cases*},$
+                    is $(0, 0, 1)$ a solution?
+                    \begin{solution}
+                        \red{ex. 1. pg. 29}
+                    \end{solution}
+                    \item Let $T : \Pl_2 \mapsto \Pl_2$ and suppose $1 + x$ and $1 + 2x + x^2$
+                    satisfy $T(\vx) = \vb$. Write two more solutions.
+                    \begin{solution}
+                        \red{ex. 2. pg. 29}
+                    \end{solution}
+                    \item Let $\LmapXtoU$, $\vy \in X$ satisfy $L(\vx) = \vb$, and $\vz \in X$ satisfy $L(\vx) = \vc$ (for some
+                    $\vb, \vc \in U$). Find a solution to $L(\vx) = \be \vb + \gam \vc, ~ \forall ~ \be, \gam \in F$.
+                    \begin{solution}
+                        \red{ex. 3. pg. 29}
+                    \end{solution}
+                    \item \red{TODO: three more examples on pg. 30 and consider adding project on pg. 31}
+                \end{enumerate}
+            \end{example}\
+        
+        
+        \medskip
+
+        \subsubsection{Existence and Uniqueness}\label{sec:linop_eqtns_eu}
+
+            \begin{theorem}\label{thm:linop_eqtns_eu:1}
+                Let $\LmapXtoU$ be linear, then
+                \begin{flalign*}
+                    \quad \ker{L} = \{ \zero \} ~ \iff ~ L \text{ is an injection} &&
+                \end{flalign*}
+            \end{theorem}
+            \begin{proof}
+                \red{TODO pg. 29}
+            \end{proof}\
+            
+            A sufficient codition for the \emph{uniqueness} of solution $\hatvx$ 
+            satisfying $L(\vx) = \vb$ is given by \cref{thm:linop_eqtns_eu:1}, namely,
+            that $L$ is a one-to-one mapping. We a.t.s for all linear operators that
+            \begin{flalign*}
+                \quad \text{L is injective} ~ \iff ~ \text{L is surjective} ~ \iff ~ \text{L is bijective} &&
+            \end{flalign*}
 
 
+            \begin{theorem}\label{thm:linop_eqtns_eu:2}
+                Let $\LmapXtoU$ be linear and injective, then $\dim(X) \leq \dim(U)$.
+            \end{theorem}
+            \begin{proof}
+                \red{TODO pg. 32}
+            \end{proof}\
+
+            The significance of \cref{thm:linop_eqtns_eu:2} (in pursuit of our goal)
+            may be seen in it's contrapositive form, as stated in the following corrolary.
+
+            \begin{corollary}\label{thm:linop_eqtns_eu:3}
+                Let $\LmapXtoU$ be linear such that $\dim(X) > \dim(U)$,
+                then $T$ isn't injective.
+            \end{corollary}\
+
+            By \cref{thm:linop_eqtns_eu:1}, \cref{thm:linop_eqtns_eu:3} and \cref{prop:linop_soln_set_sizes}, when the dimension of 
+            $L$'s domain is larger than the dimension of $L$'s range, it follows that $L(\vx) = \vb$ has infinitely many solutions
+            for all $\vb \in R(L)$.\\
+
+            \begin{theorem}\label{thm:linop_eqtns_eu:4}
+                Let $\LmapXtoU$ be linear and surjective, then $\dim(X) \geq \dim(U)$.
+            \end{theorem}
+            \begin{proof}
+                \red{TODO thm on pg. 33}
+            \end{proof}\
+
+            \begin{corollary}\label{thm:linop_eqtns_eu:5}
+                Let $\LmapXtoU$ be linear such that $\dim(X) < \dim(U)$,
+                then $T$ isn't surjective.
+            \end{corollary}\
+
+            \begin{remark}\label{rmk:linop_eqtns_eu:summary}
+                In summary, for linear operator $\LmapXtoU$,
+                we've shown
+                \begin{flalign*}
+                    \quad T \text{ is injective (1-to-1)}~&~ \implies \dim(X) \leq \dim(U) &&\\
+                    \quad T \text{ is surjective (onto)}~&~ \implies \dim(X) \geq \dim(U).&&
+                \end{flalign*}
+                And rewriting the statements in conrapositive form, we've established
+                \begin{flalign*}
+                    \quad \dim(X) > \dim(U) ~&~ \implies ~ T \text{ isn't injective (1-to-1)}&&\\
+                    \quad \dim(X) < \dim(U) ~&~ \implies ~T \text{ isn't surjective (onto)}.&&
+                \end{flalign*}
+            \end{remark}
+
+            We are now ready to prove our main result.
+
+            \begin{theorem}[Main Result]\label{thm:linop_eqtns_eu:main}
+                Let $\LmapXtoU$ be linear and bijective, then $\dim(X) = \dim(U)$
+            \end{theorem}
+            \begin{proof}\red{
+                It's sufficient to show that $L$ is injective and surjective (ref 
+                \cref{sec:isomorphic_lin_sps}).
+                Consequently, by  \cref{rmk:linop_eqtns_eu:summary}, it ought to
+                be that $\dim(X) = \dim(U)$.
+            }\end{proof}
+
+            It is worth noting that the converse of $\cref{thm:linop_eqtns_eu:main}$ need
+            not be true. (\red{todo: provide example})
+
+
+            \begin{definition}\label{def:nullity}
+                Let $\LmapXtoU$ be a linear operator, then we define the \textbf{nullity} of $L$ as
+                \begin{flalign*}
+                    \quad \nullity(L)& := \dim(\ker(T))&&\\
+                \end{flalign*}
+            \end{definition}
+
+
+            \begin{definition}\label{def:singular}
+                Let $\LmapXtoU$ be a linear operator, then $L$ is \textbf{singular} if it's kernal is nontrival;
+                otherwise, $L$ has a trival kernal and we say $L$ is \textbf{nonsingular}.
+            \end{definition}
+
+ 
+            By \cref{def:singular} and \cref{def:nullity} we have that
+            \begin{flalign*}
+                \quad L \text{ is singular} & ~\iff~ \dim(\ker(L)) > 0 ~\iff~ \nullity(L) > 0. &&\\
+                \quad L \text{ is non-singular} & ~\iff~ \dim(\ker(L)) = 0 ~\iff~ \nullity(L) = 0. &&\\
+            \end{flalign*}
+
+
+
+            \begin{definition}\label{def:rank}
+                Let $\LmapXtoU$ be a linear operator, then we define the \textbf{rank} of $L$ as
+                \begin{flalign*}
+                    \quad \rank(L) &:= \dim(R(L)).&&
+                \end{flalign*}
+            \end{definition}
+
+            Note for all $L \in \Ll(X, Y)$, \cref{thm:ker_range_subspaces} asserts that $R(L)$ is
+            a subspace of $U$ so it contains a bais. Consequently, \cref{def:rank} is well-defined 
+            for all linear operators
+
+            \begin{theorem}\label{thm:linop_eqtns_eqtns:7}
+                Let $\LmapXtoU$ be linear and surjective, then $\rank(L) = \dim(U)$.
+            \end{theorem}
+            \begin{proof}\red{
+                td., pg. 34 nb incomplete. see pg. 126 of the textbook.
+            }\end{proof}\ 
+
+            \begin{example}\label{ex:linop_eqtns_eu}
+                \begin{enumerate}
+                    \item Let $T: \Pl(\R) \mapsto \Pl(\R) ~ : ~ T(f(x)) = f'(x)$. Find the
+                    rank and nullity of $T$.
+                    \begin{solution}
+                        \red{pg 35}
+                    \end{solution}
+                    \item Let $\vb \in U$ and consider $T(\vx) = \vb$. Does a solution exist?
+                    Does a unique solution exist?
+                    \begin{solution}\
+
+                        \red{
+                            $T$ is surjective implies existence of a solution.\\
+                            $T$ is injective implies uniqueness of a solution.
+                        }
+                    \end{solution}
+                \end{enumerate}
+            \end{example}\
+
+            \begin{definition}\label{def:full_rank}
+                Let $\LmapXtoU$, then $L$ has \textbf{full rank} if $\dim(X) = \rank(L)$
+            \end{definition}\ 
+
+            We are now ready no invoke our main result, namely, \cref{thm:linop_eqtns_eu:main} which
+            asserts
+            \begin{flalign*}
+                \quad L \text{ is bijective } & ~\implies \dim(X) = \dim(U) ~ \iff&& \\
+                \quad \dim(X) \neq \dim(U) & ~\implies L \text{ isn't bijective }&& 
+            \end{flalign*}
+            which is rewritten in it's contrapositive form. Consequently, when $L$ isn't bijective
+            we may conclude that $X \not\cong U$. \todo{How does this link to next result, which, may not be iff}
+
+            \begin{corollary}
+                Let $X$ and $U$ be finite-dimensional linear spaces over $F$ and $\LmapXtoU$ be linear,
+                then
+                \begin{flalign*}
+                    \quad X \cong U ~ \iff ~  \dim(X) = \dim(U) &&
+                \end{flalign*}
+            \end{corollary}
+            
+            In summary,
+            \begin{flalign*}
+                &T \text{ satisfies the uniqueness property }&&\\
+                ~ &\iff ~ \uexists ~ \vx \in X ~ : ~ T(\vx) = \vu, ~ \forall ~ \vu \in U &&\\
+                &T \text{ satisfies the existence property }&&\\
+                ~ &\iff ~ \exists ~ \vx \in X ~ : ~ T(\vx) = \vu, ~ \forall ~ \vu \in U. &&
+            \end{flalign*}
+            
+        \medskip
     \medskip 
 
 
@@ -881,6 +1263,8 @@
 
 
     \newpage
+    
+            
     \subsection{Fundamental Theorem of Finite Dimensional Linear Algebra}\label{sec:ftola}
 
         \subsubsection{Inverse of a Linear Operator}
