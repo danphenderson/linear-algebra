@@ -1270,7 +1270,7 @@
 
         We a.t.s.
         \begin{flalign*}
-            \quad nullity(L) = 0 ~ \iff ~ \rank(L) = n ~ \iff ~ \dim(X) = n, &&
+            \quad \nullity(L) = 0 ~ \iff ~ \rank(L) = n ~ \iff ~ \dim(X) = n, &&
         \end{flalign*}
         the last step before we arrive at the \emph{Fundamental Theorem of Linear Algebra}.\\
 
@@ -1297,8 +1297,8 @@
 
         \begin{corollary}\label{cor:ftola_cor:2}
             \begin{flalign*}
-                \quad L \text{ is surjective } ~\iff~ L \text{ is invertible } ~\iff~ L \text{ has full rank } &&\\
-                \quad L \text{ is injective } ~\iff~ L \text{ is invertible } ~\iff~ L \text{ is nonsingular } &&
+                \quad &L \text{ is surjective } ~\iff~ L \text{ is invertible } ~\iff~ L \text{ has full rank } &&\\
+                \quad &L \text{ is injective } ~\iff~ L \text{ is invertible } ~\iff~ L \text{ is nonsingular } &&
             \end{flalign*}
         \end{corollary}
         \begin{proof}\red{
@@ -1374,7 +1374,7 @@
 
                 In general, matrix-matrix multiplication isn't commutative, i.e., $AB \neq BA$.
                 However, matrix-matrix multiplication is associative, i.e., $(AB)C = A(BC)$ for all $A, B, C \in F^{n \times n}$;
-                this must be established to prove that $A^{-1}$ is the inverse of $A$.
+                a crucial fact to prove that $A^{-1}$ is the inverse of $A$.
             \end{remark}\
 
             \begin{theorem}
@@ -1553,23 +1553,135 @@
 
         \begin{remark}\label{rmk:det_multilinear}
             Let $\vbi \in F^n$, $\lambda \in F$, then property 5 of \cref{thm:det_props} and
-            property 2 of \cref{def:determinant_function} imply
+            property 2 of \cref{def:determinant_function}
             \begin{flalign*}
-                \quad &\det(\vaf, \dots, \vai + \vbi, \dots, \van) = \det(\vaf, \dots, \vai, \dots, \van) + \det(\vaf, \dots, \vbi, \dots, \van), && \\
-                \quad &\det(\vaf, \dots, \lambda \vai, \dots, \van) = \lambda \det(\vaf, \dots, \vai, \dots, \van). &&
+                \quad &\begin{cases*}
+                    \det(\vaf, \dots, \vai + \vbi, \dots, \van) = \det(\vaf, \dots, \vai, \dots, \van) + \det(\vaf, \dots, \vbi, \dots, \van),\\
+                    \det(\vaf, \dots, \lambda \vai, \dots, \van) = \lambda \det(\vaf, \dots, \vai, \dots, \van).
+                \end{cases*}&&\\
+                \quad &\implies \quad  \text{the determinant is \emph{multilinear}}; &&
+            \end{flalign*} 
+            i.e., $\det$ is linear in any one argument while the others are held fixed.
+            Multilinearity of the determinant is crucial for proving the following
+            \emph{Liebniz formula} and for showing that $\det(\vaf, \dots, \van)$ is well-defined.    
+        \end{remark}\
+
+        \begin{definition}[Determinant Formula]\label{def:Liebniz_form}
+            Let $(\vaj)_i$ denote the $i$th component of the $j$th column of $A$.
+            Then 
+            \begin{flalign*}
+                \quad\vaj &= \sum_{i_j=1}^n (\vaj)_{i_j} \ve{i_j} &&\\
+                \quad &\implies \quad \det(\vaf,\vct{a_2},\dots,\van)
+                = \det\!\Big( \sum_{i_1=1}^n (\vaj)_{i_1} \ve{i_1},~\sum_{i_2=1}^n (\vaj)_{i_2} \ve{i_2}, ~\dots~,
+                            \sum_{i_n=1}^n (\van)_{i_n} \ve{i_n}\Big).&&
             \end{flalign*}
-            Hence, the determinant is \textbf{multilinear}, as $\det$ is linear
-            in any one argument while the others are held fixed.
-            Multilinearity of the determinant
-            is a crucial fact for proving subsequent formulas for $\det$ and for showing that 
-            $\det(\vaf, \dots, \van)$ is well-defined.    
+            By multilinearity it follows that
+            \begin{flalign*}
+                \quad \det(\vaf,\vct{a_2},\dots,\van) = \sum_{i_1=1}^n \cdots \sum_{i_n=1}^n \det(\ve{i_1}, \ve{i_2},
+                    \dots,\ve{i_n})\,(\vaf)_{i_1},(\vct{a_2})_{i_2} \cdots(\van)_{i_n}. &&
+            \end{flalign*}
+        \end{definition}
+
+        \begin{remark}
+            Key to understanding \cref{def:Liebniz_form}:
+            \begin{itemize}
+                \item $\det(\ve{i_1}, \ve{i_2},\dots,\ve{i_n})=0$ when $\ve{i_l}=\ve{i_k}$ for some $k\neq l$,
+                i.e.\ when $i_k=i_l$ for some $k\neq l \;\implies\;\{\ve{i_1},\dots,\ve{i_n}\}$ is linearly dependent.
+                \item Since $i_k$ takes on all values from $1$ to $n$, most of the terms in the multiple sum are zero.
+                \item The nonzero terms are precisely those for which $(i_1,i_2,\dots,i_n)$ is a permutation
+                of $\{1,2,\dots,n\}$.
+            \end{itemize}
         \end{remark}
 
-        \red{STARTING FREESTYLE}
+        \subsubsection{Permutations}\label{subsec:permutations}
+            Let $[n] := \{1,2,\dots,n\}$.
+
+            \begin{definition}
+                A \textbf{permutation} is a bijection of $[n]$ onto itself.  
+                We often denote a permutation $\tau:[n]\to[n]$ by listing its values in a finite sequence:
+                \[
+                    \tau = (\tau(1),\dots,\tau(n)).
+                \]
+                For example, $\tau=(i_1,i_2,\dots,i_n)$ means $\tau(j)=i_j$.  
+                We denote the set of all permutations of $n$ elements as $S_n$.
+            \end{definition}
+            
+            \begin{definition}
+                A \textbf{transposition} of $[n]$ is a permutation that interchanges two elements of $[n]$.
+                That is, $\tau\in S_n$ is a transposition if $\exists\,i,j\in[n]$ with $i\neq j$ such that
+                \[
+                    \tau(k)=
+                    \begin{cases}
+                        j, & k=i, \\
+                        i, & k=j, \\
+                        k, & k\neq i,j.
+                    \end{cases}
+                \]
+                We denote such a transposition as $(i,j)$.
+            \end{definition}
+
+            \begin{example}
+                Let $n=5$. We use product notation to denote the composition of permutations in general, and
+                transpositions in particular:
+                \[
+                    (1,2,4)(1,3,2,5), \qquad (1,2)(1,2,3,4,5), \qquad (1,2)(2,4)(3,5)=(2,4,3,1,5).
+                \]
+                In particular, note that
+                \[
+                    (1,2)(1,4)(1,3)(1,5)(1,2)(1,4)(1,3)(1,5) = (1,2)(2,3)(3,4)(4,5).
+                \]
+            \end{example}
+
+            \begin{theorem}
+                Let $\tau\in S_n$. Then $\tau$ can be written as a product of transpositions.
+            \end{theorem}
+
+            \begin{proof}
+                Suppose $\tau=(i_1,i_2,\dots,i_n)$. We may express $\tau$ as the composition of transpositions
+                $\tau=\tau^{(1)}\cdots\tau^{(m)}$ such that each $\tau^{(k)}$ is either a transposition or the identity.
+                For instance, when $i_1=1$, $\tau^{(1)}=(1,1)=\text{id}$.  
+                When $i_1\neq 1$, set $\tau^{(1)}=(1,i_1)$ so that $\tau^{(1)}(1)=i_1$. Proceed inductively on positions $2,\dots,n$.
+                At each stage $k$, we ensure $\tau^{(1)}\cdots\tau^{(k)}(j)=i_j$ for $j\le k$. Eventually we recover $\tau$.
+            \end{proof}
+
+            \medskip
+
+            \textbf{Continuation.}
+
+            \begin{remark}
+                Every $\tau\in S_n$ can be written as a product of transpositions. However, this factorization is not unique.
+                For example, in $S_3$ with $\tau=(1,2,3)$, we can write
+                \[
+                    (1,2,3)=(1,2)(2,3)=(2,3)(1,3).
+                \]
+                Nevertheless, the \emph{parity} of the number of transpositions in such a product is unique.
+            \end{remark}
+
+            \begin{definition}
+                We say that $(i,i+1)\in S_n$ ($i\in[n-1]$) is an \textbf{adjacent transposition}.
+            \end{definition}
+
+            \begin{definition}
+                We say that $(i,j)\in[n]\times[n]$ is an \textbf{inversion pair} of $\tau\in S_n$
+                if $i<j$ but $\tau(i)>\tau(j)$.
+            \end{definition}
+
+            \begin{definition}
+                For $\tau\in S_n$, define $N(\tau)$ to be the number of inversion pairs.
+                For example, $N((1,3,2))=1$, $N((1,2,3))=0$, $N((3,2,1))=3$, $N((1,4,2,3))=4$.
+            \end{definition}
+
+            \begin{lemma}
+                Let $(i,j)\in S_n$. Then $(i,j)$ can be written as the product of an odd number of adjacent transpositions.
+            \end{lemma}
+
+            \begin{theorem}
+                Let $\tau\in S_n$. Every factorization of $\tau$ into a product of transpositions has either an even number
+                or an odd number of factors. It follows that we call $\tau$ \textbf{even} or \textbf{odd} according to the parity
+                of any such factorization.
+            \end{theorem}
 
 
-        \subsubsection{Permutations}
-    
     \medskip
 
     \subsection{Determinant Function Properties}
