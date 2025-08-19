@@ -1285,40 +1285,155 @@
 
         \red{complete proof of thm and ex.'s on pg. 38}
 
+        \begin{corollary}\label{cor:ftola_cor:1}
+            \begin{flalign*}
+                \quad L \text{ is surjective } ~\iff~ L \text{ is injective }  ~\iff~L \text{ is bijective } &&
+            \end{flalign*}
+        \end{corollary}
+        \begin{proof}\red{
+            pg. 1
+        }
+        \end{proof}
+
+        \begin{corollary}\label{cor:ftola_cor:2}
+            \begin{flalign*}
+                \quad L \text{ is surjective } ~\iff~ L \text{ is invertible } ~\iff~ L \text{ has full rank } &&\\
+                \quad L \text{ is injective } ~\iff~ L \text{ is invertible } ~\iff~ L \text{ is nonsingular } &&
+            \end{flalign*}
+        \end{corollary}
+        \begin{proof}\red{
+            pg. 1
+        }
+        \end{proof}
+
+        It r.t.s. $L^{-1}$ is linear for all invertible linear operators $L$.\\
+
         \subsubsection{Inverse of a Linear Operator}
-        
+            
+
+            \begin{theorem}
+                Let $\LmapXtoU$ be linear and $L$ invertible, then $L^{-1}$ is linear.
+            \end{theorem}
+            \begin{proof}
+                Pg. 1, nb. 2
+            \end{proof}
 
 
+            \begin{example}
+                \red{inverse of a linear operator, mass and spring system, pg. 39}
+            \end{example}
+
+            We've shown that $A \in F^{m \times n}$ defines a linear operator $\LmapFntoFm$
+            by \emph{matrix-vector multiplication}, i.e., $L(\vx) = A\vx$.
+            Also, when $L$ is full rank, it's invertible and $L^{-1}$ is linear.
+            Consequently, it ought to be that $L^{-1}$ is represented by some $A^{-1} \in F^{n \times m}$.
 
 
+            \begin{theorem}
+                Let $A \in F^{n \times n}$ be invertible, then $A^{-1}$ is also invertible and $(A^{-1})^{-1} = A$.
+            \end{theorem}
+            \begin{proof}
+                Pg. 1, nb. 2
+            \end{proof}
 
 
-
-
-
+            \begin{example}
+                \red{inverse of a linear operator, mass and spring system, pg. 39}
+            \end{example}
 
         \subsubsection{Inverse of a Square Matrix}
 
-    \newpage
+            We've shown that $A \in F^{n \times n}$ defines a linear operator $\LmapFntoFm$
+            by \emph{matrix-vector multiplication}, i.e., $L(\vx) = A\vx$.
+            Also, when $L$ is full rank, it's invertible and $L^{-1}$ is linear.
+            Consequently, it ought to be that $L^{-1}$ is represented by some $A^{-1} \in F^{n \times n}$;
+            our aim is to show that $A^{-1}$ defines $L^{-1}$ when $A$ defines $L$.\\
+
+            \begin{definition}\label{def:identity_matrix}
+                Let $\basis{e}{n}$ be the standard basis of $(F^n, F)$, then the \textbf{identity matrix} is
+                \begin{flalign*}
+                    \quad I ~:=~ [\ef | \dots | \en] ~ \in F^{n \times n}
+                \end{flalign*}
+            \end{definition}\
+
+            \begin{definition}\label{def:matrix_inverse}
+                Let $A, B \in F^{n \times n}$, then $A$ is \textbf{invertible} if $\exists ~ B \in F^{n \times n}$
+                such that 
+                \begin{flalign*}
+                    \quad AB = BA = I. &&
+                \end{flalign*}
+                we refer to $B$ as the \textbf{inverse} of $A$.
+            \end{definition}\
+
+            \begin{remark}
+                Let $A \in F^{n \times n}$ be invertible, then by \cref{def:matrix_inverse}
+                \begin{flalign*}
+                    \quad A^{-1}A = AA^{-1} = I. &&
+                \end{flalign*}
+                so $A$ and $A^{-1}$ are commutative w.r.t. matrix-matrix multiplication.\\
+
+                In general, matrix-matrix multiplication isn't commutative, i.e., $AB \neq BA$.
+                However, matrix-matrix multiplication is associative, i.e., $(AB)C = A(BC)$ for all $A, B, C \in F^{n \times n}$;
+                this must be established to prove that $A^{-1}$ is the inverse of $A$.
+            \end{remark}\
+
+            \begin{theorem}
+                Let $A \in F^{m \times n}$, $B \in F^{n \times p}$, and $C \in F^{p \times q}$,
+                then $(AB)C = A(BC)$.
+            \end{theorem}
+            \begin{proof}\red{
+                pg. 3, pg. 135 of text. 
+            }\end{proof}\
+            
+            \begin{theorem}\label{thm:invertible_op_equiv_to_matrix}
+                Let $\LmapFntoFm$ such that $L(\vx) := A\vx$ for some $A \in F^{n \times n}$,
+                then
+                \begin{flalign*}
+                    \quad A \text{ is invertible } ~\iff~ L \text{ is invertible}. &&
+                \end{flalign*}
+                and if $A$ is invertible, then $A^{-1}$ is the matrix defining $L^{-1}$.
+            \end{theorem}
+            \begin{proof}
+                \red{pg. 4}
+            \end{proof}\
 
 
+            \begin{remark}
+                With proof of \cref{thm:invertible_op_equiv_to_matrix}, we restate our
+                previous results; namely,
+                \begin{flalign*}
+                    \quad A \text{ is invertible } &~\iff~ A \text{ is full rank} &&\\
+                    \quad&~\iff~ A \text{ is nonsingular} &&\\
+                    \quad&~\iff~ \null(A) \text{ is trivial} &&
+                \end{flalign*}
+                so we may apply our results of existence and uniqueness of solutions
+                of a linear operator equation to the matrix $A$. I.e., $A\vx = \vb$ has a unique solution 
+                for all $\vb \in F^n$ iff $A$ is invertible.
+            \end{remark}\
 
+            \begin{theorem}
+                Let $A, B \in R^{n \times n}$ be invertible, then $AB$ is invertible and $(AB)^{-1} = B^{-1}A^{-1}$.
+            \end{theorem}
+            \begin{proof}
+                \red{pg. 5; standard argument, high priority}
+            \end{proof}\
+        
+        \medskip 
+    \medskip
 
-
-
-
-
-
-
-
-
-
-
-
-    \subsection{Gaussian Elimination}\label{sec:ge}
     
-    \medskip 
+    \subsection{Gaussian Elimination}\label{sec:ge}
+        We've shown that, \red{todo: cite and add example from nb. 1}
+        \begin{flalign*}
+            \quad \text{system of linear algebraic equations} &~\iff~ \text{linear operator equation} &&\\
+            \quad&~\iff~ \text{ matrix-vector equation } &&
+        \end{flalign*}
+        and now we present the standard algorithm for solving such systems corresponding matrix-vector equation,
+        i.e., \textbf{Gaussian elimination}.\
 
+
+        \red{TODO: complete, handout and notes on pg. 8 - 9}
+    \medskip
 \newpage
 
 
@@ -1329,8 +1444,130 @@
 
 \section{Determinants and The Eigenvalue Problem}\label{ch:dets_and_eigs}
 
+    We've demonstrated that every linear operator $\LmapXtoU$, such that $X$ and $U$ are finite-dimensional
+    linear spaces over $F$, may be represented by some matrix $A$. In particular, such matrix $A$ is
+    determined by the action of $L$ on a basis of $(X, F)$. We proceed by studying the properties of such
+    bases and their corresponding matrices, with the aim of determining a basis that leads to the "simplest
+    representation" of the linear operator. We restrict our attention to linear operators $\LmapFntoFn$
+    so that $L$'s corresponding matrix representation is square, i.e., $A \in F^{n \times n}$.\\
+
+    \begin{definition}\label{def:diagonal_matrix}
+        Let $d \in F^{n \times n}$, then $D$ is \textbf{diagonal} when $\aij = 0$ for all $i \neq j$.
+    \end{definition}\
+
+    \begin{remark}
+        Diagonal matrix $D \in F^{n \times n}$ is "simple" for numerous reasons:
+        \begin{itemize}
+            \item Solving $D\vx = \vb$ is trivial because the equations are decoupled.
+            \item When $D$ is invertible, it's inverse is defined so that
+            \begin{flalign*}
+                \quad (D^{-1})_{i, j} = \begin{cases*}
+                    1/d_{ii} & if $i = j$\\
+                    0 & if $i \neq j$
+                \end{cases*} &&
+            \end{flalign*}
+            \item The action of $D$ on the standard basis is $D\ej = d_{jj} \ej$,
+            i.e., $basis{e}{n}$ are the \emph{eigenvectors} of $D$ with corresponding 
+            \emph{eigenvalues} being the diagonal entries $d_{jj}$.
+        \end{itemize}
+    \end{remark}\ 
+
+    \begin{definition}\label{def:eigen}
+        Let $(X, F)$ be a vector space and $\TmapXtoX$, then $\la \in F$ is an \textbf{eigenvalue}
+        of $T$ associated with the \textbf{eigenvector} $\vx \in X \setminus \{\zero\}$ when $T(\vx) = \la \vx$;
+        we say that $(\la, \vx)$ is an \textbf{eigenpair} of $T$.
+    \end{definition}
+
+    Note that \cref{def:eigen} states the Eigenproblem in full generality, encompassing all operators
+    mapping linear space $(X, F)$ into itself. Here, we restrict our attention to linear operators
+    $\LmapFntoFn$ so that $L$ is represented by some $A \in F^{n \times n}$. Consequently, we refer
+    to all $(\la, \vx) \in F \times F^n \setminus \{ \zero \}$ such that  $A \vx = \la \vx$ as an eigenpair.
+    Then we may state our problem as follows:
+    \begin{flalign*}
+        \quad \text{Find } (\la, \vx) ~ : ~  A \vx = \la \vx & \quad\iff\quad
+        \text{Find } (\la, \vx) ~ : ~  A \vx - \la \vx = \zero \quad ~~(\text{or }  \la \vx - A \vx = \zero) &&\\
+        & \quad\iff\quad \text{Find } (\la, \vx) ~ : ~  (A  - \la I) \vx = \zero \quad (\text{or }  (\la I - A)\vx = \zero). &&
+    \end{flalign*}
+    But $\vx \in  F^n \setminus \{ \zero \}$, so, $\la$ is an eigenvalue of $A$ only when
+    \begin{flalign*}
+        \quad (\la I - A)\vx = \zero \text{ has a nontrivial solution}  & \quad\iff\quad \null(\la I - A) \neq \{ \zero \} &&\\
+        & \quad\iff\quad \la I - A \text{ is singular}. &&
+    \end{flalign*}
+
+    We start \cref{ch:dets_and_eigs} with a theoretical development of a special function, 
+    $\det: F^n \mapsto F$ with the property that $\det(B) = 0 \iff B$ is singular. Our motivation
+    is that given $\la \in F$, we can compute $\det(\la I - A)$ to check whether $\la$ is an eigenvalue of $A$
+    (however, we will see this is often not feasible).\\
+
     \subsection{Determinant Function}
-        
+        Note that $F^{n \times n} \cong (F^n)^n$, so we consider the $\det$ function as either
+        a mapping from $F^{n \times n}$ to $F$ or a mapping from $(F^n)^n$ to $F$, i.e.,
+        \begin{flalign*}
+            \quad A = [\vaf | \cdots | \vai | \cdots | \van ] ~ : ~ \vai \in F^n  \quad \implies \quad \det(A) = \det(\vaf, \cdots, \vai, \cdots, \van). &&
+        \end{flalign*}
+
+        The our aim is to demonstrate that $\det(A) = 0$ if and only if $A$ is singular.
+        Such proof is established from the fact that $\det(A) = \det(\vaf, \cdots, \vai, \cdots, \van)$, where
+        we impose that $\det(\vaf, \cdots, \vai, \cdots, \van)$ be the signed volume of the parallelepiped spanned
+        by the vectors $\vaf, \cdots, \vai, \cdots, \van$.\\
+
+        \begin{example}
+            \red{bottom of pg. 10 and top of pg. 11}
+        \end{example}\
+
+        \begin{definition}\label{def:determinant_function}
+            Let $\det$ be the determinant function mapping $\vaf, \cdots, \vai, \cdots, \van \in F^n$
+            to a scalar $\det(\vaf, \cdots, \vai, \cdots, \van) \in F$, then $\det$ satisfies
+            \begin{flalign*}
+                \quad(1)\quad& \det(\ef, \dots, \en) = 1  \text{ where } \basis{e}{n} \text{ is the standard basis of } F^n. &&\\
+                \quad(2)\quad& \vaf, \dots, \van \in F^n, ~ \la \in F &&\\
+                &\implies \det(\vaf, \dots, \vct{a}_{i-1}, \la \vai, \vct{a}_{i+1} \dots, \la \van) = \la \det(\vaf, \dots, \van), \quad \forall ~i \in [n] &&\\
+                \quad(3)\quad& \vaf, \dots, \vai, \dots, \van \in F^n, ~ \la \in F &&\\
+                &\implies \det(\vaf, \dots, \vct{a}_{i-1}, \vaj + \la \vai, \vct{a}_{i+1}, \dots, \van) = \det(\vaf, \dots, \van), \quad \forall ~i, j \in [n] : i \neq j&&
+            \end{flalign*}
+        \end{definition}
+
+        Next, we must show that the determinant function given in \cref{def:determinant_function} is well-defined
+        and we do so by establishing the following properties of the determinant function.
+
+        \begin{theorem}\label{thm:det_props}
+            Let $\det: (F^n)^n \mapsto F$ be the determinant function defined in \cref{def:determinant_function},
+            and let $\vaf, \dots, \van \in F^n$, then the following properties hold:
+            \begin{enumerate}
+                \item $\forall~ j \in (1, n)$ and $\la_1, \dots, \la_{j-1}, \la_{j+1}, \dots, \la_n \in F$,
+                \begin{flalign*}
+                    \quad \det(\vaf, \dots, \vaj + \sumfor{i \neq j} \la_i \vai, \dots, \van) = \det(\vaf, \dots, \van).&&
+                \end{flalign*}
+                \item $\det(\vaf, \dots, \zero, \dots, \van) = 0$.
+                \item $\{ \vaf, \dots, \van\}$ is lineraly dependent $\implies \det(\vaf, \dots, \van) = 0$.
+                \item $\det(\vaf, \dots, \vaj, \dots, \vai, \dots, \van) ~ = ~ -\det(\vaf, \dots, \vai, \dots, \vaj, \dots, \van)$
+                \item $\forall ~ \vb \in F^n$, 
+                \begin{flalign*}
+                    \quad \det(\vaf, \dots, \vaj + \vb, \dots, \van) ~ = ~ \det(\vaf, \dots, \vaj, \dots, \van) + \det(\vaf, \dots, \vb, \dots, \van) &&
+                \end{flalign*}
+                \end{enumerate}
+        \end{theorem}
+        \begin{proof}\red{
+            pg. 12-13
+        }\end{proof}\
+
+        \begin{remark}\label{rmk:det_multilinear}
+            Let $\vbi \in F^n$, $\lambda \in F$, then property 5 of \cref{thm:det_props} and
+            property 2 of \cref{def:determinant_function} imply
+            \begin{flalign*}
+                \quad &\det(\vaf, \dots, \vai + \vbi, \dots, \van) = \det(\vaf, \dots, \vai, \dots, \van) + \det(\vaf, \dots, \vbi, \dots, \van), && \\
+                \quad &\det(\vaf, \dots, \lambda \vai, \dots, \van) = \lambda \det(\vaf, \dots, \vai, \dots, \van). &&
+            \end{flalign*}
+            Hence, the determinant is \textbf{multilinear}, as $\det$ is linear
+            in any one argument while the others are held fixed.
+            Multilinearity of the determinant
+            is a crucial fact for proving subsequent formulas for $\det$ and for showing that 
+            $\det(\vaf, \dots, \van)$ is well-defined.    
+        \end{remark}
+
+        \red{STARTING FREESTYLE}
+
+
         \subsubsection{Permutations}
     
     \medskip
