@@ -106,7 +106,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\N}{\mathbb{N}}
+\newcommand{\N}{N}
 \newcommand{\Pl}{\mathbb{P}}
 \newcommand{\Ll}{\mathcal{L}}
 
@@ -117,6 +117,7 @@
 % -- Misc
 \newcommand{\uexists}{\exists\,!~}
 \newcommand{\ol}{\overline}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
 \DeclareMathOperator{\ind}{index}
 \DeclareMathOperator{\crit}{crit}
 \DeclarePairedDelimiter\ip{\langle}{\rangle}
@@ -126,6 +127,7 @@
 
 % ================== Linear Algebra ================== 
 \newcommand{\matr}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\vmatr}[1]{\begin{vmatrix}#1\end{vmatrix}}
 \newcommand{\vect}[1]{\begin{bmatrix}#1\end{bmatrix}}
 \newcommand{\vct}[1]{\bm{#1}}
 \newcommand{\basisB}{B = \{ \vxf, \dots, \vxn\}}
@@ -145,14 +147,16 @@
 \newcommand{\vuj}{\vct{u_j}}
 \newcommand{\vun}{\vct{u_n}}
 \newcommand{\vx}{\vct{x}}
+\newcommand{\vxi}{\vct{\xi}}
 \newcommand{\vy}{\vct{y}}
 \newcommand{\vz}{\vct{z}}
 \newcommand{\vw}{\vct{w}}
 \newcommand{\vc}{\vct{c}}
 \newcommand{\hatvx}{\hat{\vct{x}}}
-\newcommand{\vxi}{\vct{x_i}}
+
 \newcommand{\vxj}{\vct{x_j}}
 \newcommand{\vxf}{\vct{x_1}}
+\newcommand{\vxs}{\vct{x_2}}
 \newcommand{\vxn}{\vct{x_n}}
 \newcommand{\vxk}{\vct{x_k}}
 \newcommand{\zv}{\vct{0}}
@@ -172,6 +176,7 @@
 \newcommand{\vbj}{\vct{b_j}}
 \newcommand{\vbn}{\vct{b_n}}
 \newcommand{\vbf}{\vct{b_1}}
+
 % -- Scalars
 \newcommand{\aij}{a_{i,j}}
 \newcommand{\aji}{a_{j,i}}
@@ -191,13 +196,17 @@
 \DeclareMathOperator{\detm}{det}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\nullity}{nullity}
+\DeclareMathOperator{\nullsp}{null}
+\DeclareMathOperator{\alge}{alge}
+\DeclareMathOperator{\geom}{geom}
+\DeclareMathOperator{\col}{col}
 \newcommand{\cord}[2]{[ #1 ]_{#2}}
 \newcommand{\inv}[1]{#1^{-1}}
-
+\DeclareMathOperator{\dia}{diag}
 
 % -- Maps
 \newcommand{\LmapXtoY}{L:X \to Y}
-\newcommand{\TmapXtoX}{L:X \to X}
+\newcommand                                                              {\TmapXtoX}{L:X \to X}
 \newcommand{\LmapXtoU}{L:X \to U}
 \newcommand{\LmapFntoFm}{L:F^n \to F^m}
 \newcommand{\LmapFntoFn}{L:F^n \to F^n}

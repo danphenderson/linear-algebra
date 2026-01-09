@@ -1566,13 +1566,13 @@
             \emph{Liebniz formula} and for showing that $\det(\vaf, \dots, \van)$ is well-defined.    
         \end{remark}\
 
-        \begin{definition}[Determinant Formula]\label{def:Liebniz_form}
+        \begin{definition}[Determinant Formula]\label{def:liebniz_form}
             Let $(\vaj)_i$ denote the $i$th component of the $j$th column of $A$.
             Then 
             \begin{flalign*}
                 \quad\vaj &= \sum_{i_j=1}^n (\vaj)_{i_j} \ve{i_j} &&\\
                 \quad &\implies \quad \det(\vaf,\vct{a_2},\dots,\van)
-                = \det\!\Big( \sum_{i_1=1}^n (\vaj)_{i_1} \ve{i_1},~\sum_{i_2=1}^n (\vaj)_{i_2} \ve{i_2}, ~\dots~,
+                = \det\!\Big( \sum_{i_1=1}^n (\vaf)_{i_1} \ve{i_1},~\sum_{i_2=1}^n (\vct{a_2})_{i_2} \ve{i_2}, ~\dots~,
                             \sum_{i_n=1}^n (\van)_{i_n} \ve{i_n}\Big).&&
             \end{flalign*}
             By multilinearity it follows that
@@ -1599,113 +1599,1016 @@
             \begin{definition}
                 A \textbf{permutation} is a bijection of $[n]$ onto itself.  
                 We often denote a permutation $\tau:[n]\to[n]$ by listing its values in a finite sequence:
-                \[
+                $
                     \tau = (\tau(1),\dots,\tau(n)).
-                \]
-                For example, $\tau=(i_1,i_2,\dots,i_n)$ means $\tau(j)=i_j$.  
-                We denote the set of all permutations of $n$ elements as $S_n$.
+                $
+                E.g., $\tau=(i_1,i_2,\dots,i_n)$ means $\tau(j)=i_j$.  
             \end{definition}
+
+            Note, a permutation is an element of $S_n$ - the symmetric group of $n$ elements.
             
             \begin{definition}
                 A \textbf{transposition} of $[n]$ is a permutation that interchanges two elements of $[n]$.
-                That is, $\tau\in S_n$ is a transposition if $\exists\,i,j\in[n]$ with $i\neq j$ such that
-                \[
-                    \tau(k)=
+                I.e., $\tau\in S_n$ is a transposition if $\exists ~ i,j\in[n]$ with $i\neq j$ such that
+                \begin{flalign*}
+                    \quad \tau(k)=
                     \begin{cases}
                         j, & k=i, \\
                         i, & k=j, \\
                         k, & k\neq i,j.
-                    \end{cases}
-                \]
+                    \end{cases} &&
+                \end{flalign*}
                 We denote such a transposition as $(i,j)$.
-            \end{definition}
+            \end{definition}\
 
             \begin{example}
-                Let $n=5$. We use product notation to denote the composition of permutations in general, and
-                transpositions in particular:
-                \[
-                    (1,2,4)(1,3,2,5), \qquad (1,2)(1,2,3,4,5), \qquad (1,2)(2,4)(3,5)=(2,4,3,1,5).
-                \]
-                In particular, note that
-                \[
-                    (1,2)(1,4)(1,3)(1,5)(1,2)(1,4)(1,3)(1,5) = (1,2)(2,3)(3,4)(4,5).
-                \]
-            \end{example}
+                \red{todo: nb. 2 pg 15}
+            \end{example}\
 
-            \begin{theorem}
-                Let $\tau\in S_n$. Then $\tau$ can be written as a product of transpositions.
+            \begin{theorem}\label{thm:permutation_transposition}
+                Let $\tau\in S_n$, then $\tau$ can be written as a product of transpositions.
             \end{theorem}
-
             \begin{proof}
-                Suppose $\tau=(i_1,i_2,\dots,i_n)$. We may express $\tau$ as the composition of transpositions
-                $\tau=\tau^{(1)}\cdots\tau^{(m)}$ such that each $\tau^{(k)}$ is either a transposition or the identity.
-                For instance, when $i_1=1$, $\tau^{(1)}=(1,1)=\text{id}$.  
-                When $i_1\neq 1$, set $\tau^{(1)}=(1,i_1)$ so that $\tau^{(1)}(1)=i_1$. Proceed inductively on positions $2,\dots,n$.
-                At each stage $k$, we ensure $\tau^{(1)}\cdots\tau^{(k)}(j)=i_j$ for $j\le k$. Eventually we recover $\tau$.
-            \end{proof}
-
-            \medskip
-
-            \textbf{Continuation.}
+                \red{todo: nb. 2 pg 15}
+            \end{proof}\
 
             \begin{remark}
-                Every $\tau\in S_n$ can be written as a product of transpositions. However, this factorization is not unique.
+                \cref{thm:permutation_transposition} asserts that every $\tau\in S_n$ can be written
+                as a product of transpositions; however, this factorization is not unique!
                 For example, in $S_3$ with $\tau=(1,2,3)$, we can write
-                \[
-                    (1,2,3)=(1,2)(2,3)=(2,3)(1,3).
-                \]
-                Nevertheless, the \emph{parity} of the number of transpositions in such a product is unique.
-            \end{remark}
+                \begin{flalign*}
+                    \quad (1,2,3)=[1,1][2,2][3,3]=[1,1][2,3][3,2]=[2,3][1,1][3,2]=[2,3][3,2][1,1].&&
+                \end{flalign*}
+                Nevertheless, we may see that the \emph{parity} of the number of transpositions 
+                in such a product ought to be unique.
+            \end{remark}\
 
             \begin{definition}
-                We say that $(i,i+1)\in S_n$ ($i\in[n-1]$) is an \textbf{adjacent transposition}.
-            \end{definition}
+                We say that $[i,i+1]\in S_n$ ($i\in[n-1]$) is an \textbf{adjacent transposition}.
+            \end{definition}\
 
             \begin{definition}
                 We say that $(i,j)\in[n]\times[n]$ is an \textbf{inversion pair} of $\tau\in S_n$
                 if $i<j$ but $\tau(i)>\tau(j)$.
-            \end{definition}
+            \end{definition}\
 
             \begin{definition}
-                For $\tau\in S_n$, define $N(\tau)$ to be the number of inversion pairs.
-                For example, $N((1,3,2))=1$, $N((1,2,3))=0$, $N((3,2,1))=3$, $N((1,4,2,3))=4$.
-            \end{definition}
+                For $\tau\in S_n$, define $N(\tau)$ to be the \textbf{number of inversion pairs}.
+            \end{definition}\
+
+            For example, $N((1,3,2))=1$, $N((3,2,1))=3$, $N((4,2,1,3))=4$.\\
 
             \begin{lemma}
-                Let $(i,j)\in S_n$. Then $(i,j)$ can be written as the product of an odd number of adjacent transpositions.
+                Let $(i,j)\in S_n$, then $[i,j]$ can be written as the product of an odd number of adjacent transpositions.
             \end{lemma}
+            \begin{proof}
+                \red{todo: nb. 2 pg 16}
+            \end{proof}\
 
             \begin{theorem}
                 Let $\tau\in S_n$. Every factorization of $\tau$ into a product of transpositions has either an even number
                 or an odd number of factors. It follows that we call $\tau$ \textbf{even} or \textbf{odd} according to the parity
                 of any such factorization.
             \end{theorem}
+            \begin{proof}
+                \red{todo: nb. 2 pg 16}
+            \end{proof}\
 
+            \begin{definition}
+                Let $\tau \in S_n$, then the \textbf{signature} of $\tau$ ($\sigma(\tau)$) by
+                \begin{flalign*}
+                    \quad \sigma(\tau) :=
+                    \begin{cases}
+                        1, & \tau \text{ is even}, \\
+                        -1, & \tau \text{ is odd},
+                    \end{cases}
+                    \quad \iff \quad \sigma(\tau) = (-1)^{N(\tau)} &&
+                \end{flalign*}
+                where $N(\tau)$ is the number of inversion pairs of the permutation $\tau$.
+            \end{definition}
 
+        \medskip
+
+        \subsubsection{The complete expansion of the determinant}\label{sec:det_expansion}
+
+            \begin{remark}\label{rmk:det_multilinear}
+                Recall \cref{def:liebniz_form}, namely, the Liebniz formula for $\det: (F^n)^n \to F$ is
+                \begin{flalign*}
+                    \quad \det(\vaf,\dots,\van) = \sum_{i_1=1}^n \cdots \sum_{i_n=1}^n \det(\ve{i_1},
+                        \dots,\ve{i_n})\,(\vaf)_{i_1}\cdots(\van)_{i_n}. &&
+                \end{flalign*}
+                But $\det(\ve{i_1}, \ve{i_2},\dots,\ve{i_n}) = \pm 1$ according to whether the standard basis
+                vectors have been interchanged an even or odd number of times
+                \begin{flalign*}
+                    \quad \implies \det(\ve{i_1}, \ve{i_2},\dots,\ve{i_n}) = \sigma(i_1, i_2, \dots, i_n) &&
+                \end{flalign*}
+                Therefore,
+                \begin{flalign*}
+                \quad \det(\vaf,\vct{a_2},\dots,\van) =& \sum_{i_1=1}^n \sum_{i_2=1}^n\cdots 
+                    \sum_{i_n=1}^n \sigma(i_1,i_2, \dots, i_n) (\vaf)_{i_1}(\vct{a_2})_{i_2}\cdots(\van)_{i_n} &&\\
+                    =& \sumfor{(i_1,i_2, \dots, i_n) \in S_n}\sigma(i_1,i_2, \dots, i_n) (\vaf)_{i_1}(\vct{a_2})_{i_2}\cdots(\van)_{i_n} &&\\
+                    =& \sumfor{\tau \in S_n} \sigma(\tau) (\vaf)_{\tau(1)}(\vct{a_2})_{\tau(2)}\cdots(\van)_{\tau(n)} &&\\
+                    =& \sumfor{\tau \in S_n} \sigma(\tau) \ea{\tau(1)}{1}\ea{\tau(2)}{2}\cdots\ea{\tau(n)}{n} &&
+                \end{flalign*}
+                \medskip
+                We've shown that if such a ``$\det$'' function exists with our defining properties,å
+                then it must satisfy the formula above. However, we must \emph{prove} that such a
+                special function exists satisfying our definition of determinant
+                (i.e., we've demonstrated uniqueness but not existence).
+            \end{remark}\
+
+            \begin{theorem}\label{thm:det_existence}
+                Let $F$ be a field and $\det: (F^n)^n \mapsto F$ be defined by 
+                \begin{flalign*}
+                    \quad \det(\vaf,\vct{a_2},\dots,\van) = \sumfor{\tau \in S_n} \sigma(\tau) \ea{\tau(1)}{1}\ea{\tau(2)}{2}\cdots\ea{\tau(n)}{n} \quad : \quad \sigma(\tau) = (-1)^{N(\tau)}, && 
+                \end{flalign*}
+                then $\det(\vaf,\vct{a_2},\dots,\van)$ satisfies \cref{def:determinant_function} for all $\vaf,\vct{a_2},\dots,\van \in F^n$.
+            \end{theorem}
+            \begin{proof}
+                \red{TODO: pg. 213 of text}
+            \end{proof}\
+        
+        \medskip  
+    
     \medskip
 
     \subsection{Determinant Function Properties}
+        \begin{theorem}
+            Let $ A,B \in F^{n \times n}$, then 
+            $\det(AB) = \det(A)\det(B).$
+        \end{theorem}
+        \begin{proof}
+            \red{nb. 2, pg. 18 (photo 5)}
+        \end{proof}\
+
+        We've shown that $\det(A) = 0$ when the columns of $A$ are linearly dependent.  
+        We proceed by demonstrating the converse also holds.\\
+
+        \begin{theorem}
+            $\{ \vaf, \dots, \van \}$ are a linearly independent subset of $F^n$ $\iff$
+            $\det(\vaf, \dots, \van) \neq 0.$
+        \end{theorem}
+        \begin{proof}
+            \red{pg. 19, nb. 2}
+        \end{proof}\
+
+        \begin{corollary}
+            If $A \in F^{n \times n}$ is invertible, 
+            then $\det(\inv{A}) = \frac{1}{\det(A)}.$
+        \end{corollary}
+        \begin{proof}
+            Reference proof (2) of previous theorem.
+        \end{proof}\
+
+        \begin{theorem}
+            If $A \in F^{n \times n}$, then $\det(A) = \det(A^T).$
+        \end{theorem}
+        \begin{proof}
+            \red{TODO: follows from definition of the matrix transpose, $(A^T)_{i,j} = (A)_{j,i}.$}
+        \end{proof}\
+
+        \begin{corollary}
+            Row operations follow the same rules as column operations,
+            affecting the determinant in the same manner.
+        \end{corollary}
+    \medskip
 
     \subsection{Computing the Determinant}
 
+        \red{pg. 21, nb.2 }\\
+
         \subsubsection{Co-Factor Expansion}
+            \red{pg. 21, nb.2 }\\
+        \medskip
 
         \subsubsection{Cramer's Rule}
+            \red{pg. 22, nb.2 and misc handout}\\
+        \medskip
 
-    \medskip
+    \newpage
 
     \subsection{Eigenvalues and the Characteristic Polynomial}
+        
+        Recall, the scalar $\la \in F$ is an eigenvalue of $A \in F^{n \times n}$ 
+        \begin{flalign*}
+            \quad &\iff \la I - A \text{ is singular} &&\\
+            \quad &\iff \det(r I - A) = 0 ~ : ~ r = \la. &&
+        \end{flalign*}
+        We a.t.s. the main contribution of the determinant function to our
+        Eigenvalue problem is of finding eigenvalues to a single equation in a single unknown.\\
 
-        \subsubsection{Eigenvalues of Matrices}
+        \begin{theorem}
+            If $F$ is a field and $A \in F^{n \times n}$, 
+            then $\det(rI - A)$ is a polynomial in the variable $r$ with coefficients from $F.$ 
+            In particular, $\det(rI - A) \in F[r]_n$ and the coefficient of the leading term is $1.$
+        \end{theorem}\
+
+        \begin{definition}
+            Given $A \in F^{n \times n}$, we call 
+            $
+                p_A(r) = \det(rI - A)
+            $
+            the \textbf{characteristic polynomial} of $A$.
+        \end{definition}\
+
+        \begin{definition}
+            The \emph{trace} of $A$ is 
+            $
+                \tr(A) := \sum_{i=1}^n a_{ii}.
+            $
+        \end{definition}\
+
+        \begin{corollary}
+            The characteristic polynomial of $A$ has the form
+            \begin{flalign*}
+                \quad p_A(r) = r^n - \tr(A) r^{n-1} + \cdots + (-1)^n \det(A). &&                
+            \end{flalign*}
+            \red{Has appeared on Qualifying exams numerous times.}
+        \end{corollary}
+        \begin{proof}
+            \red{High Priority, has appeared on qualifying exams numerous times}
+        \end{proof}
+
+        \begin{example}\label{ex:finding_eig_vals}
+            Find the eigenvalues corresponding to each matrix $A$. 
+            \begin{enumerate}
+                \item Let $A = \matr{1 & 2 \\ 2 & 1}$.
+                \begin{solution}\red{
+                    Equivalently, we find the roots of $p_A(r) = \det(rI - A).$
+                    \begin{flalign*}
+                        \quad p_A(r) &= 
+                        \begin{vmatrix} 
+                            r-1 & -2 \\ 
+                            -2 & r-1 
+                        \end{vmatrix} 
+                        = (r-1)(r-1) - (-2)(-2) \\
+                        &= r^2 - 2r - 3\\
+                        &= (r - 3)(r + 1) &&\\ 
+                        \implies& p_A(r) = 0 \text{ if } r=3 \text{ or } r = -1&&\\
+                        \therefore\quad& \la_1=3 \text{ and } \la_2 = -1 \text{ are the eigenvalues of } A&&
+                    \end{flalign*}}
+                \end{solution}
+                \item Let $A = \matr{1 & 2 \\ 3 & 4}$.
+                \begin{solution}\red{
+                    TODO: pg. 25, nb. 2, ex. 1
+                }
+                \end{solution}
+                \item Let $A = \matr{1+i & 1-2i \\ 2 & -1-3i}$.
+                \begin{solution}\red{
+                    TODO: pg. 25, nb. 2, ex. 2
+                }
+                \end{solution}
+                \item Let $A \in \Z^{2 \times 2}_2 ~ : ~ A = \matr{1 & 1 & 0 \\ 0 & 1 & 1\\ 1 & 0 & 1}$
+                \begin{solution}\red{
+                    TODO: pg. 25, nb. 2, ex. 3
+                }
+                \end{solution}
+            \end{enumerate}
+        \end{example}\
+
+        \begin{definition}\label{def:algebraic_multiplicity}
+            Let $\la$ be an eigenvalue of $A$, then $\la$ has \textbf{algebraic
+            multiplicty} of $k$ when $\la$ is a root of multiplicity $k$ of $p_A(r)$,
+            (denoted as $alge(\la) = k$).
+        \end{definition}\
+
+        \begin{example}[Revisiting \cref{ex:finding_eig_vals}]\label{ex:fing_eig_vecs}
+            Find the eigenvectors using each matrices eigenvalues. 
+            \begin{enumerate}
+                \item Let $A = \matr{1 & 2 \\ 2 & 1}$.
+                \begin{solution}\red{
+                    TODO: pg. 26, nb. 2, ex. 1
+                }\end{solution}
+                \item Let $A = \matr{1 & 2 \\ 3 & 4}$.
+                \begin{solution}\red{
+                    TODO
+                }
+                \end{solution}
+                \item Let $A = \matr{1+i & 1-2i \\ 2 & -1-3i}$.
+                \begin{solution}\red{
+                    TODO
+                }
+                \end{solution}
+                \item Let $A \in \Z^{2 \times 2}_2 ~ : ~ A = \matr{1 & 1 & 0 \\ 0 & 1 & 1\\ 1 & 0 & 1}$
+                \begin{solution}\red{
+                    TODO
+                }
+                \end{solution}
+            \end{enumerate}
+        \end{example}
+
+        A field $F$ is \textbf{algebraically closed} when every polynomial with coefficients from 
+        feild $F$ has a root in $F$. Note that
+        \begin{itemize}
+            \item $\R$ is not closed.    
+            For example,
+            \begin{flalign*}
+            A = \matr{0 & 1 \\ -1 & 0}
+                \quad \implies \quad 
+                p_A(r) = \begin{vmatrix} r & -1 \\ 1 & r \end{vmatrix} 
+                = r^2 + 1 \implies \la = \pm i. &&
+            \end{flalign*}
+            Here we see $A$ has no eigenvalues in $\R.$
+            \item $\C$ is algebraically closed (Fundamental Theorem of Algebra).  
+            It follows that every $p(r) \in \C[r]$ can be factored completely:
+            \begin{flalign*}
+                p(r) = c(r - \la_1)^{k_1} \cdots (r - \la_m)^{k_m},
+            \end{flalign*}
+            where $c$ is constant and $\la_1, \dots, \la_m$ are eigenvalues with multiplicities $k_1, \dots, k_m.$  
+            Moreover, $k_1 + \cdots + k_m = n$ and $A \in F^{n \times n}$ has $n$ eigenvalues counted according to algebraic multiplicity.
+        \end{itemize}
+        Thus, we always regard $A \in \R^{n \times n}$ as $A \in \C^{n \times n}$ when considering the Eigenproblem associated with $A$.
+
+        \subsubsection{Eigenvalues of a Matrix}
+
+            \begin{theorem}
+                Suppose $A \in \R^{n \times n}$ (i.e., $A$ has real entries), then:
+                \begin{enumerate}
+                    \item If $\la \in \C \setminus \R$ is an eigenvalue with corresponding eigenvector $x$, 
+                    then $\bar{\la} \in \C \setminus \R$ is also an eigenvalue with eigenvector $\bar{x}$. 
+                    Thus, $(\bar{\la}, \bar{x})$ is also an eigenpair.
+                    \item If $\la \in \C \setminus \R$ is an eigenvalue with eigenvector $x \in \C^n$, 
+                    then $(\bar{\la}, \bar{x})$ is also an eigenpair.
+                \end{enumerate}
+            \end{theorem}\
+            \begin{proof}
+                (1) Suppose contrary, i.e., $x \notin \C^n \setminus \R^n \implies x \in \R^n.$  
+                Then $A \in \R^{n \times n}$, $x \in \R^n \implies Ax \in \R^n.$  
+                However, $\la \in \C \setminus \R$, so $\la x \in (\C^n \setminus \R^n)$, 
+                namely $Ax \in \R^n$ but $\la x \in \C^n \setminus \R^n$,  
+                which implies that $Ax \neq \la x.$
+
+                (2) \red{TODO pg. 286}
+            \end{proof}\
+
+            \begin{example}\label{ex:eigpairs}
+                Let 
+                $
+                    A = \matr{
+                        1 & 0 & 0 \\ 
+                        9 & 1 & 3 \\ 
+                        3 & 0 & 2 
+                    } \in \R^{3 \times 3}.
+                $
+                Find the eigenpairs of $A$.
+
+                \begin{solution}\red{
+                    Start by computing the characteristic polynomial
+                    \begin{flalign*}
+                        \quad p_A(r) = \det(rI - A) 
+                        = \vmatr{
+                            r-1 & 0 & 0 \\ 
+                            -9 & r-1 & -3 \\ 
+                            -3 & 0 & r-2 
+                        }
+                        = (r-1)\vmatr{r-1 & -3\\ 0 & r - 2}
+                        = (r-1)\big((r-1)(r-2)\big) 
+                        = (r-1)^2(r-2).&&
+                    \end{flalign*}
+                    Hence, $\la_1 = 1$ and $\la_2 = 2$ are roots of $p_A(r)$, such that
+                    $\text{alg mult}(\la_1) = 2$ and $\text{alg mult}(\la_2) = 1.$
+                    Now we determine the eigenvectors of $\la_1$ and $\la_2$
+                    \begin{itemize}
+                        \item For $\la_1$, solve $(\la_1 I - A)\vx = \zero$ 
+                        to determine $\nullsp(\la_1I - A)$ 
+                        \begin{flalign*}
+                            \quad &(\la_1 I - A) = (I - A) =
+                            \matr{
+                                0 & 0 & 0 \\ 
+                                -9 & 0 & -3 \\ 
+                                -3 & 0 & -1 
+                            }
+                            \sim 
+                            \matr{
+                                1 & 0 & 1/3 \\ 
+                                0 & 0 & 0 \\ 
+                                0 & 0 & 0
+                            }.&&\\
+                            \quad &\implies x_1 \matr{1 \\ 0 \\ 0} + x_2 \matr{0 \\ 0 \\ 0} + x_3 \matr{0 \\ 0 \\ 1/3} = \matr{0 \\ 0 \\ 0}
+                            ~ \iff ~ \begin{cases*}
+                                x_1 = -\frac{1}{3}x_3\\
+                                x_2, ~ x_3 \text{ are free variables}
+                            \end{cases*}&&
+                        \end{flalign*}
+                        Let $x_2 = \al$ and $x_3 = \be$, then $x_1 = -1/3\be$. So for all 
+                        $\al, \be \in F$, the general solution to $(\la_1 I - A)\vx = \zero$ is
+                        \begin{flalign*}
+                            \quad &\vx = \matr{x_1\\x_2\\x_3} =\matr{ -\be/3 \\ \al \\ \be } = \al \matr{ 0 \\ 1 \\ 0} + \be \matr{ -1/3 \\ 0 \\ 1 } &&\\
+                            \quad &\implies \nullsp(\la_1 I - A) = sp\{(0,~ 1,~ 0), (-1/3, ~ 0, ~1)\}.&&
+                        \end{flalign*}
+                        Thus, the eigenvectors associated with $\la_1 = 1$ are $(0,~ 1,~ 0)$ and $(-1/3, ~ 0, ~1)$
+                        \blue{check}
+                        \item For $\la_2$, solve $(\la_2 I - A)\vx = \zero$ 
+                        to determine $\nullsp(\la_2 I - A)$ 
+                        \begin{flalign*}
+                            \quad (\la_2 I - A) = 
+                            \matr{
+                                1 & 0 & 0 \\ 
+                                -9 & 1 & -3 \\ 
+                                -3 & 0 & 0 
+                            }
+                            \sim 
+                            \matr{
+                                1 & 0 & 0 \\ 
+                                0 & 1 & -3 \\ 
+                                0 & 0 & 0
+                            }
+                            ~\implies~
+                            \begin{cases*}
+                                x_1 = 0,\\
+                                x_2 = 3x_3,\\
+                                x_3 \text{ is a free variable.}
+                            \end{cases*}.&&
+                        \end{flalign*}
+                        Let $x_3 = \al$, then $x_2 = 3\al$. So for all $\al \in F$,
+                        the general solution to $(\la_2 I - A)\vx = \zero$ is
+                        \begin{flalign*}
+                            \quad \vx = \matr{x_1\\x_2\\x_3} = \matr{ 0 \\ 3\al \\ \al} = \al \matr{ 0 \\ 3 \\ 1 }
+                            ~\implies~\nullsp(\la_2 I - A) = sp\{(0,~ 3,~ 1)\}.&&
+                        \end{flalign*}
+                        Thus, the eigenvector associated with $\la_2 = 2$ is $(0,~ 3,~ 1).$
+                    \end{itemize}
+                }\end{solution}
+            \end{example}\
+
+            \begin{remark}
+                In \cref{ex:eigpairs}, we say that the general solution to 
+                \begin{flalign*}
+                    \quad \begin{cases*}
+                        (\la_1 I - A)\vx = \zero \text{ has $2$ \emph{degrees of freedom} } ~(\because \nullity(\la_1 I - A) = 2)\\
+                        (\la_2 I - A)\vx = \zero \text{ has $1$ \emph{degrees of freedom} } ~(\because \nullity(\la_2 I - A) = 1)\\
+                    \end{cases*}&&
+                \end{flalign*}
+                Also, we must address the case of a zero eigenvalue; namely, we must extend \cref{def:eigen} so that $\zero$ may
+                be the eigenvector associated with $\la = 0$. Moreover, when $\la = 0$ is an eigenvalue of $A$, we have that
+                \begin{flalign*}
+                    \quad \la I - A \text{ is singular} ~ \iff ~ (0 I - A)\text{ is singular} ~ \iff ~ -A\text{ is singular} ~ \iff ~ A\text{ is singular}&&
+                \end{flalign*}
+                Consequently, $\la = 0$ isn't an eigenvalue of nonsingular $A$.
+            \end{remark}\
+
+            \begin{definition}
+                Given $A \in \C^{n \times n},$ we use the term \textbf{eigenspace} to denote
+                \begin{flalign*}
+                    \quad E_\la(A) = \null(\la I - A) = \null(A - \la I). &&
+                \end{flalign*}
+            \end{definition}\
+
+            \begin{definition}
+                We say the \textbf{geometric multiplicity} of eigenvalue $\la$ is the dimension of its eigenspace:
+                \begin{flalign*}
+                    \quad\dim(E_\la(A)) = \nullity(\la I - A).
+                \end{flalign*}
+            \end{definition}\
+
+            Thus, in \cref{ex:eigpairs}, it holds that $\geom(\la_1) = 2$ and $\geom(\la_2) = 1.$\\
+
+            \begin{example}{Triangular Matrix}\label{ex:eigpairs_triangular}
+                Let 
+                $
+                    A = \matr{
+                        1 & 1 & 1 \\ 
+                        0 & 1 & 1 \\ 
+                        0 & 0 & 1 
+                    } \in \R^{3 \times 3}.
+                $
+                Find the eigenpairs of $A$ and their corresponding multiplicities.
+
+                \begin{solution}\red{
+                    Start by computing the characteristic polynomial
+                    \begin{flalign*}
+                        \quad p_A(r) = \det(rI - A) 
+                        = \vmatr{
+                            r-1 & -1 & -1 \\ 
+                            0 & r-1 & -1 \\ 
+                            0 & 0 & r-1
+                        }
+                        = (r-1)\vmatr{r-1 & -1 \\ 0 & r-1}
+                        = (r-1)(r-1)(r-1) 
+                        = (r-1)^3.&&
+                    \end{flalign*}
+                    Hence, $\la = 1$ is a root of $p_A(r)$ with 
+                    $\text{alg mult}(\la) = 3.$\\
+
+                    The eigenvectors associated with $\la = 1$ are determined by solving $(I - A)\vx = \zero$.
+                    \begin{flalign*}
+                        \quad (\la I - A) = (I - A) 
+                        = \matr{
+                            0 & -1 & -1 \\ 
+                            0 & 0 & -1 \\ 
+                            0 & 0 & 0
+                        }
+                        \sim 
+                        \matr{
+                            0 & 1 & 0 \\ 
+                            0 & 0 & 1 \\ 
+                            0 & 0 & 0
+                        } ~ \implies ~\begin{cases*}
+                            x_1 \text{ is free}, \\
+                            x_2 = x_3 = 0 
+                        \end{cases*} &&
+                    \end{flalign*}
+                    Let $x_1 = \al$, then for all $\al \in F$, the general solution to $(I - A)\vx = \zero$ is
+                    \begin{flalign*}
+                        \quad &\vx = \matr{x_1\\x_2\\x_3} = \matr{\al \\ 0 \\ 0} 
+                        = \al \matr{1 \\ 0 \\ 0} + \be \matr{0 \\ -1 \\ 1} &&\\
+                        \quad &\implies \nullsp(I - A) = sp\{(1,~0,~0), (0,~-1,~1)\}.&&
+                    \end{flalign*}
+                    Thus, the eigenvectors associated with $\la = 1$ are 
+                    $\vxf = (1,~0,~0)$ and $\vxs = (0,~-1,~1)$ and we have that
+                    \begin{flalign*}
+                        \quad \begin{cases*}
+                            \alge(\la) = 3\\
+                            \geom(\la) = 2
+                        \end{cases*} &&
+                    \end{flalign*}
+                }\end{solution}
+            \end{example}\
+            
+            So the geometric multiplicity isn't neccessarily equal to
+            the algebraic multilicity, as shown in \cref{ex:eigpairs_triangular}.
+
+            \begin{example}\label{ex:eigpairs_triangular2}
+                Let 
+                $
+                    A = \matr{
+                        1 & 2 & 3 \\ 
+                        0 & 2 & 3 \\ 
+                        0 & 0 & 2
+                    } \in \R^{3 \times 3}.
+                $
+                Find the eigenpairs of $A$ and classify them.
+
+                \begin{solution}\red{
+                    Since $A$ is triangular, $rI - A$ is triangular. Thus
+                    \begin{flalign*}
+                        \quad p_A(r) = \det(rI - A) = (r-1)(r-2)^2.&&
+                    \end{flalign*}
+                    Hence, $\la_1 = 1, \la_2 = 2$ are roots of $p_A(r)$ such that
+                    \begin{flalign*}
+                        \quad \alge(\la_1) = 1, ~ \alge(\la_2) = 2.&&
+                    \end{flalign*}
+
+                    \begin{itemize}
+                        \item For $\la_1 = 1$, solve $(\la_1 I - A)\vx = \zero$:
+                        \begin{flalign*}
+                            \quad (\la_1 I - A) 
+                            = \matr{
+                                0 & -2 & -3 \\
+                                0 & -1 & -3 \\
+                                0 & 0 & -1
+                            }
+                            \sim
+                            \matr{
+                                0 & 1 & 0 \\
+                                0 & 0 & 1 \\
+                                0 & 0 & 0
+                            }
+                            ~\implies~
+                            \begin{cases*}
+                                x_1 \text{ is free}, \\
+                                x_2 = x_3 = 0.
+                            \end{cases*}&&
+                        \end{flalign*}
+                        Let $x_1 = \al$, then $\vx = \al \matr{1\\0\\0}$, so
+                        \begin{flalign*}
+                            \quad \nullsp(\la_1 I - A) = sp\{(1,0,0)\}, ~ \geom(\la_1) = 1.&&
+                        \end{flalign*}
+
+                        \item For $\la_2 = 2$, solve $(\la_2 I - A)\vx = \zero$:
+                        \begin{flalign*}
+                            \quad (\la_2 I - A) 
+                            = \matr{
+                                1 & -2 & -3 \\
+                                0 & 0 & -3 \\
+                                0 & 0 & 0
+                            }
+                            \sim
+                            \matr{
+                                1 & -2 & 0 \\
+                                0 & 0 & 1 \\
+                                0 & 0 & 0
+                            }
+                            ~\implies~
+                            \begin{cases*}
+                                x_1 = 2x_2, \\
+                                x_2 \text{ is free}, \\
+                                x_3 = 0.
+                            \end{cases*}&&
+                        \end{flalign*}
+                        Let $x_2 = \al$, then $\vx = \al \matr{2\\1\\0}$, so
+                        \begin{flalign*}
+                            \quad \nullsp(\la_2 I - A) = sp\{(2,1,0)\}, ~ \geom(\la_2) = 1.&&
+                        \end{flalign*}
+                    \end{itemize}
+                }\end{solution}
+            \end{example}
+
+
+            \begin{example}\label{ex:eigpairs_triangular3}
+                Let 
+                $
+                    A = \matr{
+                        1 & 1 & 2 \\ 
+                        0 & 1 & 0 \\ 
+                        0 & 0 & 1
+                    } \in \R^{3 \times 3}.
+                $
+                Find the eigenpairs of $A$ and classify them.
+
+                \begin{solution}\red{
+                    Since $A$ is triangular,
+                    \begin{flalign*}
+                        \quad p_A(r) = \det(rI - A) = (r-1)^3.&&
+                    \end{flalign*}
+                    Hence, $\la = 1$ with $\alge(\la) = 3.$
+
+                    Solve $(\la I - A)\vx = \zero$:
+                    \begin{flalign*}
+                        \quad (\la I - A) = (I - A)
+                        = \matr{
+                            0 & -1 & -2 \\
+                            0 & 0 & 0 \\
+                            0 & 0 & 0
+                        }
+                        ~\implies~
+                        \begin{cases*}
+                            x_2 = -2x_3, \\
+                            x_1, x_3 \text{ are free}.
+                        \end{cases*}&&
+                    \end{flalign*}
+                    Let $x_1 = \al, x_3 = \be$, then
+                    \begin{flalign*}
+                        \quad \vx = \matr{\al \\ -2\be \\ \be} 
+                        = \al \matr{1 \\ 0 \\ 0} + \be \matr{0 \\ -2 \\ 1}.&&
+                    \end{flalign*}
+                    Thus,
+                    \begin{flalign*}
+                        \quad \nullsp(\la I - A) = sp\{(1,0,0), (0,-2,1)\}, ~ \geom(\la) = 2.&&
+                    \end{flalign*}
+                }\end{solution}
+            \end{example}
+            
+            \begin{definition}[Trace]\label{def:trace}
+                The trace of $A \in F^{n \times n}$ is
+                \begin{flalign*}
+                    \quad \tr(A) := \sum_{i=1}^n a_{ii}.&&
+                \end{flalign*}
+            \end{definition}
+
+            \begin{proposition}\label{prop:trace_det_eigs}
+                Let $A \in \C^{n \times n}$ and let $(\la_i)_{i=1}^n$ denote the sequence of
+                distinct eigenvalues of $A$ listed according to multiplicity. Then
+                \begin{enumerate}
+                    \item $\tr(A) = \sum_{i=1}^n \la_i$,
+                    \item $\det(A) = \prod_{i=1}^n \la_i$.
+                \end{enumerate}
+            \end{proposition}
+
+        \medskip
+
 
         \subsubsection{Eigenvalues of Linear Operators}
+            
+            \red{It appears I'm missing notes for this section, I recall it being short.}\\
 
+        \medskip
+
+        \medskip
+
+        \subsection{Diagonalization}\label{sec:diagonalization}
+
+            The main application of eigenvalues and eigenvectors is their use
+            in the diagonalization of matrices; this is our topic of interest.
+            Assume $F$ is a field and $A \in F^{n \times n}$ such that $F$ is algebraically closed.
+            We begin w/ an important pre-liminary statement.\
+
+            \begin{theorem}\label{thm:distinct_eigs_LI}
+                If $\vx_1, \dots, \vx_m$ are eigenvectors of $A$ corresponding to distinct eigenvalues
+                $\la_1, \dots, \la_m$ respectively, then $\{\vx_1, \dots, \vx_m\}$ is linearly independent.
+            \end{theorem}
+
+            \begin{proof}\red{
+                Assume to the contrary that $\{\vx_1, \dots, \vx_m\}$ is linearly dependent, a subset of $F^n$.\\
+                Recall the extension theorem asserts that
+                \begin{flalign*}
+                    \quad \{\vx_1, \dots, \vx_m\} \subset X \iff sp\{\vx_1, \dots, \vx_m\} = X &&
+                    \quad \vee \{\vx_1, \dots, \vx_m\} \not\subset X. &&
+                \end{flalign*}
+                By minimality of $m$, we may assume $\{\vx_1, \dots, \vx_{m-1}\}$ is linearly independent while
+                $\{\vx_1, \dots, \vx_m\}$ is linearly dependent. Thus
+                \begin{flalign*}
+                    \quad \vx_m = \sum_{i=1}^{m-1} \al_i \vx_i, \qquad \al_i \in F.&&
+                \end{flalign*}
+                Applying $A$ gives
+                \begin{align*}
+                    \quad A\vx_m = \sum_{i=1}^{m-1} \al_i A\vx_i 
+                    &\iff \la_m \vx_m = \sum_{i=1}^{m-1} \al_i \la_i \vx_i \tag{e1}&&\\
+                    \quad \vx_m = \sum_{i=1}^{m-1} \al_i \vx_i 
+                    &\iff \la_m \vx_m = \sum_{i=1}^{m-1} \al_i \la_m \vx_i. \tag{e2}&&
+                \end{align*}
+                Subtracting (e1)–(e2) yields
+                \begin{flalign*}
+                    \quad \sum_{i=1}^{m-1} (\la_i - \la_m)\al_i \vx_i = 0.&&
+                \end{flalign*}
+                Since $\{\vx_1, \dots, \vx_{m-1}\}$ is linearly independent, it follows that
+                \begin{flalign*}
+                    \quad (\la_i - \la_m)\al_i = 0 \quad \forall i \in [1, m-1].&&
+                \end{flalign*}
+                But by assumption, the $\la_i$ are distinct, so $\al_i = 0$ for all $i \in [1,m-1]$. Hence
+                \begin{flalign*}
+                    \quad \vx_m = \sum_{i=1}^{m-1} 0 \cdot \vx_i = 0,&&
+                \end{flalign*}
+                contradicting that $\vx_m$ is an eigenvector. Therefore $\{\vx_1, \dots, \vx_m\}$ is linearly independent.
+            }\end{proof}
+
+            \begin{remark}
+                The converse of Theorem~\ref{thm:distinct_eigs_LI} is false.
+            \end{remark}
+
+            \begin{corollary}\label{cor:LI_eigspaces}
+                If $\la_1, \dots, \la_m$ are the distinct eigenvalues of $A$ and, for each $i \in [1,m]$,
+                $\{\vx^{(i)}_1, \dots, \vx^{(i)}_{k_i}\}$ is a linearly independent set of eigenvectors
+                of $A$ corresponding to $\la_i$, then
+                \begin{flalign*}
+                    \quad \{\vx^{(1)}_1, \dots, \vx^{(1)}_{k_1},~
+                    \vx^{(2)}_1, \dots, \vx^{(2)}_{k_2},~
+                    \dots,~
+                    \vx^{(m)}_1, \dots, \vx^{(m)}_{k_m}\}&&
+                \end{flalign*}
+                is linearly independent.
+            \end{corollary}
+
+            \begin{proof}\red{
+                Follows immediately from Theorem~\ref{thm:distinct_eigs_LI}.
+            }\end{proof}
+
+
+            \begin{corollary}\label{cor:basis_from_eigspaces}
+                Let $\la_1, \la_2, \dots, \la_m$ be distinct eigenvalues of $A \in F^{n \times n}$. Then
+                there exists a basis of $F^n$ constructed from the eigenvectors of $A$
+                $\iff$
+                \begin{flalign*}
+                    \quad \dim(E_{\la_1}(A)) + \dim(E_{\la_2}(A)) + \cdots + \dim(E_{\la_m}(A)) = n.&&
+                \end{flalign*}
+            \end{corollary}
+
+            \begin{proof}\red{
+                Let $k_i = \dim(E_{\la_i}(A))$ for all $i \in [1,m]$.\\
+                By Corollary~\ref{cor:LI_eigspaces}, if $\{\vx^{(i)}_1, \dots, \vx^{(i)}_{k_i}\}$ is a basis
+                for $E_{\la_i}(A)$, then
+                \begin{flalign*}
+                    \quad X = \{\vx^{(1)}_1, \dots, \vx^{(1)}_{k_1},~
+                    \vx^{(2)}_1, \dots, \vx^{(2)}_{k_2},~
+                    \dots,~
+                    \vx^{(m)}_1, \dots, \vx^{(m)}_{k_m}\}&&
+                \end{flalign*}
+                is linearly independent. But $|X| = n$, so $sp\,X \cong F^n$.
+            }\end{proof}\
+
+            \begin{remark}\label{rmk:AX=XD}
+                Suppose $A \in F^{n \times n}$ has eigenvalues $\la_1, \la_2, \dots, \la_n$
+                (not necessarily unique) with corresponding eigenvectors $\vx_1, \vx_2, \dots, \vx_n$.
+                Then we define matrices $X$ and $D$ in $F^{n \times n}$ by
+                \begin{flalign*}
+                    \quad X: = [\vxf | \vxs | \cdots | \vxn], \qquad
+                    D := \dia(\la_1, \la_2, \dots, \la_n).&&
+                \end{flalign*}
+                It follows that
+                \begin{flalign*}
+                    \quad AX = [A\vx_1| A\vx_2 | \cdots | A\vx_n]
+                    = [\la_1 \vx_1 | \la_2 \vx_2 | \cdots | \la_n \vx_n]
+                    = XD.&&
+                \end{flalign*}
+                Note, the converse holds: namely, if $D \in F^{n \times n}$ is a diagonal matrix
+                and $X \in F^{n \times n}$ satisfies $AX = XD$, then the columns of $X$
+                correspond to the eigenvectors of $A$ and the entries in $D$ correspond
+                to the eigenvalues of $A$.\\
+                If $\{\vx_1, \vx_2, \dots, \vx_n\}$ are linearly independent, then $X$ is invertible,
+                and hence
+                \begin{flalign*}
+                    \quad A = XDX^{-1}.&&
+                \end{flalign*}
+            \end{remark}\
+
+            \begin{definition}\label{def:diagonalizable}
+                We say that $A \in F^{n \times n}$ is \textbf{diagonalizable}
+                $\iff$ there exists an invertible $X \in F^{n \times n}$ and a diagonal
+                $D \in F^{n \times n}$ such that
+                \begin{flalign*}
+                    \quad X^{-1}AX = D.&&
+                \end{flalign*}
+            \end{definition}\
+
+            \begin{definition}\label{def:similar}
+                We say that $A, B \in F^{n \times n}$ are \textbf{similar} when there exists
+                an invertible $R \in F^{n \times n}$ such that
+                \begin{flalign*}
+                    \quad R^{-1}AR = B.&&
+                \end{flalign*}
+            \end{definition}\
+
+            \begin{proposition}\label{prop:diag_similar}
+                $A \in F^{n \times n}$ is diagonalizable
+                $\iff$ there exists a diagonal matrix similar to $A$.
+            \end{proposition}\
+
+            \begin{proposition}[Equivalence Classes]\label{prop:similar_equiv}
+                Let $F$ be a field. The relation ``is similar to'' is an equivalence relation
+                on $F^{n \times n}$.\\
+                \noindent In particular, by transitivity of similarity:
+                \begin{flalign*}
+                    \quad A \text{ is similar to } B \;\;\implies\;\; B \text{ is similar to } A.&&
+                \end{flalign*}
+            \end{proposition}\
+
+            \begin{theorem}\label{thm:diag_iff_LI}
+                $A \in F^{n \times n}$ can be diagonalized 
+                $\iff$ $A$ has $n$ linearly independent eigenvectors.
+            \end{theorem}
+
+            \begin{proof}\red{\
+
+                $(\implies)$ $A$ is diagonalizable $\iff$ 
+                $\exists$ invertible $X \in F^{n \times n}$ and diagonal $D \in F^{n \times n}$ 
+                such that $X^{-1}AX = D$. Let 
+                \begin{flalign*}
+                    \quad X := [\vxf |\cdots |  \vxj | \cdots | \vxn], 
+                    \qquad D := [\la_1 \ve{1} |\cdots | \la_j \ve{j}| \cdots | \la_n \ve{n}].&&
+                \end{flalign*}
+                Then $X^{-1}AX = D \iff AX = XD \iff [A\vxf | \cdots | A\vxj | \cdots | A\vxn] \iff [\la_1 \vxf | \cdots | \la_j \vxj | \cdots | \la_n \vxn]$.
+                So
+                \begin{flalign*}
+                    \quad A\vx_j = \la_j \vxj, 
+                    \quad \forall j \in [1,n].&&
+                \end{flalign*}
+                By definition of eigenpairs, this demonstrates that the columns of $X$ are eigenvectors.  
+                Thus $A$ has $n$ eigenvectors (each column of $X$), which are linearly independent 
+                since $X$ is invertible.\\
+
+
+                $(\impliedby)$ Let $A$ have $n$ linearly independent eigenvectors, namely 
+                $\{\vxf, \dots, \vxj,\dots  \vx n\}$.  
+                Then $\exists \la_1, \dots, \la_j, \dots, \la_n \in F$ such that
+                \begin{flalign*}
+                    \quad A\vxj = \la_j \vxj, \quad \forall j \in [1,n].&&
+                \end{flalign*}
+                Let
+                \begin{flalign*}
+                    \quad X := [\vxf |\cdots |  \vxj | \cdots | \vxn], 
+                    \qquad D := [\la_1 \ve{1} |\cdots | \la_j \ve{j}| \cdots | \la_n \ve{n}].&&
+                \end{flalign*}
+                Since $\{\vxf, \dots, \vxn\}$ is linearly independent, $\rank(X) = n \implies X$ is invertible.  
+                So
+                \begin{flalign*}
+                    \quad XD &= [\vxf \la_1 | \cdots | \vxj \la_j | \cdots | \vxn \la_n] &&\\
+                            &= [\la_1 \vxf | \cdots | \la_2 \vxj | \cdots | \la_n \vxn] &&\\
+                            &= [A\vxf| \cdots | A\vxj | \cdots | A\vxn] = AX.&&
+                \end{flalign*}
+                Then $XD = AX$ and $X$ invertible $\implies D = X^{-1}AX$.  
+                Hence, $A$ can be diagonalized.
+            }\end{proof}\
+
+
+            \begin{theorem}\label{thm:unique_eigs_LI}
+                Let $\la_1, \dots, \la_n \in F \setminus \{0\}$ be unique eigenvalues of $A \in F^{n \times n}$.
+                Then the corresponding eigenvectors $\{\vx_1, \dots, \vx_n\}$ are linearly independent.
+            \end{theorem}
+            \begin{proof}\red{
+                Follows from Theorem~\ref{thm:distinct_eigs_LI} (cf. Q2 of Handout 16).
+            }\end{proof}\
+
+            \begin{theorem}\label{thm:similar_matrices_properties}
+                If $A$ and $B$ are similar matrices, then
+                \begin{enumerate}
+                    \item $p_A(r) = p_B(r)$,
+                    \item $A, B$ share the same eigenvalues,
+                    \item $\det(A) = \det(B)$,
+                    \item $\tr(A) = \tr(B)$,
+                    \item $\alge_A(\la_i) = \alge_B(\la_i)$,
+                    \item $\geom_A(\la_i) = \geom_B(\la_i)$.
+                \end{enumerate}
+            \end{theorem}
+            \begin{proof}\red{
+                By hypothesis $A,B \in F^{n \times n}$ are similar, so $\exists$ invertible $P \in F^{n \times n}$
+                such that
+                \begin{flalign*}
+                    \quad P^{-1}AP = B \iff A = PBP^{-1}.&&
+                \end{flalign*}
+
+                (1) Compute:
+                \begin{flalign*}
+                    \quad p_A(r) &= \det(rI - A) 
+                    = \det(rI - PBP^{-1}) &&\\
+                    &= \det(P(rI - B)P^{-1})
+                    = \det(P)\det(rI - B)\det(P^{-1}) &&\\
+                    &= \det(rI - B) = p_B(r).&&
+                \end{flalign*}
+
+                (2) Since $p_A(r) = p_B(r)$, they have the same roots, i.e. $A$ and $B$ have the same eigenvalues.
+
+                (3) Using the factorization of the characteristic polynomial:
+                \begin{flalign*}
+                    \quad \det(A) = \prod_{i=1}^n \la_i \cdot (-1)^n =
+                    = \det(B) \quad (\text{ b/c } \sigma(A) = \sigma(B))&&
+                \end{flalign*}
+
+                (4) Likewise, 
+                \begin{flalign*}
+                    \quad \tr(A) = \sum_{i=1}^n \la_i = \tr(B).&&
+                \end{flalign*}
+
+                (5)--(6) Follow from (1)–(4) and properties of algebraic and geometric multiplicities.
+            }\end{proof}\
+
+        \medskip
+
+        \subsection{Eigenvalues of Linear Operators}\label{sec:eigs_lin_ops}
+
+            \begin{remark}
+                Throughout, let $T: V \to V$ where $V$ is a finite-dimensional vector space over field $F$.  
+                \begin{itemize}
+                    \item We restrict $T$ to finite-dimensional spaces so that $T$ has a matrix representation,
+                    allowing us to use the results of \S\ref{sec:diagonalization}.
+                    \item We say $\la \in F$ and $\vv \in V \setminus \{\zero\}$ form an eigenpair of $T$ when $T\vv = \la \vv.$
+                \end{itemize}
+            \end{remark}\
+
+            Let $B = \{\vv_1, \dots, \vv_n\}$ be a basis for $V$.  
+            Recall, every $\vv \in V$ can be written
+            \begin{flalign*}
+                \quad \vv = \sum_{j=1}^n y_j \vv_j, 
+                \qquad [\vv]_B = \matr{y_1 \\ \vdots \\ y_n} \in F^n.&&
+            \end{flalign*}
+            Then $[\vv]_B$ is the coordinate vector of $\vv$ relative to basis $B$.  
+
+            Let $A = [T]_B \in F^{n \times n}$. Then  $T(\vv) = T\left(\sum_{j=1}^n y_j \vv_j\right) = \sum_{j=1}^n y_j T(\vv_j)$.
+            Thus,
+            \begin{flalign*}
+                \quad [T(\vv)]_B = A[\vv]_B.&&
+            \end{flalign*}
+
+            \begin{remark}
+                $A$ is defined by $T(\vv_j) = \sum_{i=1}^n a_{ij} \vv_i$.  
+                Hence $A = (a_{ij}) \in F^{n \times n}$ is determined from $T(\vv_1), \dots, T(\vv_n)$.
+            \end{remark}
+
+            \begin{theorem}\label{thm:eigpair_operator_matrix}
+                Let $\la \in F$, $\vv \in V$. Then $(\la, \vv)$ is an eigenpair of $T$ 
+                $\iff$ $(\la, [\vv]_B)$ is an eigenpair of $A = [T]_B$.
+            \end{theorem}
+
+            \begin{proof}\red{
+                $T(\vv) = \la \vv \implies [T(\vv)]_B = \la [\vv]_B 
+                \iff A[\vv]_B = \la [\vv]_B$.  
+
+                Conversely, if $A[\vv]_B = \la [\vv]_B$, then $[T(\vv)]_B = \la [\vv]_B \implies T(\vv) = \la \vv$.
+            }\end{proof}
+
+            \begin{remark}
+                The previous page demonstrates that $T$ and its matrix representation $[T]_{B,B}$ 
+                have the same eigenvalues.  
+                Since this reasoning was independent of the basis chosen for $V$, if $A,B \in F^{n \times n}$
+                represent $T$ with respect to different bases for $V$, then $A$ and $B$ have the same eigenvalues.  
+                Thus, we may suspect $A$ and $B$ are similar.
+            \end{remark}
+
+            \begin{theorem}\label{thm:change_of_basis_similarity}
+                Let $U = \{\vu_1, \dots, \vu_n\}$ and $W = \{\vw_1, \dots, \vw_n\}$ be bases for $V$.  
+                If $A = [T]_{U,U}$ and $B = [T]_{W,W}$, then $A$ and $B$ are similar.
+            \end{theorem}
+
+            \begin{proof}\red{
+                W.A.T.S., $\exists$ invertible $X \in F^{n \times n}$ such that $X^{-1}AX = B$.
+                Since $W$ is a basis for $V$, each $\vu_i \in U$ may be expressed uniquely as a linear combination
+                of $W$, i.e.
+                \begin{flalign*}
+                    \quad \vu_i = \sum_{j=1}^n x_{ij} \vw_j.&&
+                \end{flalign*}
+                Define $X\in F^{n \times n}$ so that $(X)_{i,j} = x_{i,j} ~ \forall ~ i,j \in [n]$. 
+                Then $X$ is the change-of-basis matrix from $U$ to $W$.  
+                Exercise 2.23 asserts $X$ is invertible and satisfies
+                \begin{flalign*}
+                    \quad [\vv]_W = X[\vv]_U, \quad \forall \vv \in V.&&
+                \end{flalign*}
+                It follows that
+                \begin{flalign*}
+                    \quad [T(\vv)]_W = X[T(\vv)]_U = X A [\vv]_U 
+                    = X A X^{-1} [\vv]_W = B[\vv]_W, \quad \forall \vv \in V.&&
+                \end{flalign*}
+                Thus $B = XAX^{-1}$ and $A,B$ are similar.
+            }\end{proof}\
+
+
+            Let $\{\vv_1, \dots, \vv_n\}$ be any basis of $V$ and $A \in F^{n \times n}$ the matrix representation
+            of $T$ with respect to that basis. Then
+            \begin{enumerate}
+                \item The characteristic polynomial of $T$ is $p_T(r) = \det(rI - A)$,
+                \item The determinant of $T$ is $\det(A)$,
+                \item The trace of $T$ is $\tr(A)$.
+            \end{enumerate}
+        \medskip
     \medskip
-
-    \subsection{Diagonalization}
-
-    \medskip
-
 \newpage
 
 
@@ -1716,13 +2619,553 @@
 
 \section{Jordan Conanical Form}\label{ch:jcf}
 
-    \subsection{Jordan Form}
+    Motivation: $A \in F^{n \times n}$ is diagonalizable $\iff$ $\exists$ a basis of $F^n$ constructed
+    from the eigenvectors of $A$.  
 
+    When $A$ fails to satisfy such conditions we refer to $A$ as \textbf{defective}.  
+
+    \textbf{Problem.} A square matrix may or may not be defective; regardless, we wish to develop
+    theory to reduce $A$ to its simplest form via similarity transforms.  
+
+    \begin{definition}\label{def:invariant_subspace}
+        Let $(X,F)$ be a vector space and let $T: X \to X$ be a linear operator, and let
+        $S$ be a subspace of $X$. We say that $S$ is \textbf{invariant under $T$}
+        if
+        \begin{flalign*}
+            \quad T(x) \in S, \quad \forall x \in S.&&
+        \end{flalign*}
+        If $A \in F^{n \times n}$ and $S$ is a subspace of $F^n$, we say $S$ is invariant
+        under $A$ if
+        \begin{flalign*}
+            \quad Ax \in S, \quad \forall x \in S.&&
+        \end{flalign*}
+    \end{definition}
+
+    \textbf{Goal.}  
+    Given $A \in F^{n \times n}$, find invertible $X \in F^{n \times n}$ such that
+    $J = X^{-1}AX$ is as simple as possible (specifically, we aim to minimize the number
+    of nonzero entries in $J$).  
+
+    \begin{example}\label{ex:jcf_invariance}
+        Let $A \in F^{n \times n}$ and $S \subseteq F^n$ be an invariant subspace of $A$.
+        Choose basis $\{\vx_1, \dots, \vx_k\}$ for $S$ and let 
+        \begin{flalign*}
+            \quad X_1 := [\vx_1 | \cdots | \vx_k].&&
+        \end{flalign*}
+        Since $S$ is invariant under $A$, we have $A\vx_j \in S = sp\{\vx_1, \dots, \vx_k\}$ 
+        for each $j=1,\dots,k$.  
+        Thus
+        \begin{flalign*}
+            \quad A X_1 = A[\vx_1 | \cdots | \vx_k] 
+            = [A\vx_1 | \cdots | A\vx_k] 
+            = [\vx_1 | \cdots | \vx_k]B = X_1B,&&
+        \end{flalign*}
+        where $B \in F^{k \times k}$ is defined by the coefficients $b_{ij}$ such that
+        \begin{flalign*}
+            \quad A\vx_j = \sum_{i=1}^k b_{ij}\vx_i.&&
+        \end{flalign*}
+        Hence $AX_1 = X_1B$.
+    \end{example}
+
+    \begin{remark}
+        Recall: if $A \in F^{n \times n}$ with $S \subset F^n$ an invariant subspace of $A$
+        with basis $\{\vx_1, \dots, \vx_k\}$, then $\exists B \in F^{k \times k}$ such that
+        \begin{flalign*}
+            \quad AX_1 = X_1B, \qquad X_1 = [\vx_1 | \cdots | \vx_k].&&
+        \end{flalign*}
+    \end{remark}
+
+    \subsection{A Necessary Condition for Diagonalization}
+
+    \begin{lemma}
+        \label{lem:invariance_shift}
+        Given $A \in F^{n \times n}$ and $\lambda \in F$,
+        if $S$ is a subspace of $F^n$, then
+        \[
+            S \text{ is invariant under } A
+            \;\;\iff\;\;
+            S \text{ is invariant under } A - \lambda I.
+        \]
+    \end{lemma}
+
+    \begin{proof}
+        $(\Rightarrow)$ Assume $S$ is invariant under $A$.  
+        Then $\forall x \in S$, $Ax \in S$.  
+        Since $S$ is a subspace, $\lambda x \in S$, and so
+        \[
+            (A - \lambda I)x = Ax - \lambda x \in S.
+        \]
+        Thus $S$ is invariant under $A - \lambda I$.
+
+        \vspace{0.5em}
+        $(\Leftarrow)$ Assume $S$ is invariant under $A - \lambda I$.  
+        Then $\forall x \in S$, $(A - \lambda I)x \in S$.  
+        But $(A - \lambda I)x + \lambda x = Ax \in S$, since both terms lie in $S$.
+        Hence $S$ is invariant under $A$.
+    \end{proof}
+
+
+    Given diagonalizable $A \in F^{n \times n}$, we have
+    \[
+        \null(A - \lambda I) \;\cap\; \col(A - \lambda I) = \{0\}.
+    \]
+
+    \begin{proof}
+        By the preceding lemma and corollary.
+    \end{proof}
+
+    \begin{theorem}
+        \label{thm:null_col_equiv}
+        Let $A \in F^{n \times n}$. Then
+        \[
+            \null(A) \cap \col(A) = \{0\}
+            \;\;\iff\;\;
+            \null(A) = \null(A^2).
+        \]
+    \end{theorem}
+
+    \begin{proof}
+        $(\Rightarrow)$ Suppose $\null(A) \cap \col(A) = \{0\}$.  
+        If $x \in \null(A^2)$, then $A^2x = 0 \implies Ax \in \null(A)$.  
+        But also $Ax \in \col(A)$, hence $Ax \in \null(A)\cap\col(A) = \{0\}$.  
+        Therefore $Ax=0$, i.e.\ $x \in \null(A)$.  
+        Thus $\null(A^2) \subseteq \null(A)$.  
+        Since $\null(A) \subseteq \null(A^2)$ always holds, we conclude
+        \[
+            \null(A) = \null(A^2).
+        \]
+
+        \vspace{0.5em}
+        $(\Leftarrow)$ Suppose $\null(A) = \null(A^2)$.  
+        Let $x \in \null(A)\cap\col(A)$.  
+        Then $x = Ay$ for some $y \in F^n$, and $Ax=0$.  
+        Thus $A^2y=0$, so $y \in \null(A^2) = \null(A)$, which gives $Ay=0$.  
+        Hence $x = Ay = 0$.  
+        Therefore $\null(A)\cap\col(A) = \{0\}$.
+    \end{proof}
+
+    \subsection{Jordan Canonical Form}
+
+        Suppose $S$ is a proper invariant subspace of $A$, i.e. $sp(S) \neq F^n$.  
+        By the extension theorem, $\exists$ basis 
+        \begin{flalign*}
+            \quad \{\vx_1, \dots, \vx_k, \vx_{k+1}, \dots, \vx_n\}&&
+        \end{flalign*}
+        for $F^n$ extending $\{\vx_1, \dots, \vx_k\}$.  
+
+        Let
+        \begin{flalign*}
+            \quad X_1 := [\vx_1 | \cdots | \vx_k] \in F^{n \times k}, \qquad
+            X_2 := [\vx_{k+1} | \cdots | \vx_n] \in F^{n \times (n-k)}.&&
+        \end{flalign*}
+        Define
+        \begin{flalign*}
+            \quad X := [X_1 | X_2] \in F^{n \times n}.&&
+        \end{flalign*}
+
+        Then
+        \begin{flalign*}
+            \quad AX = A[X_1 | X_2] = [AX_1 | AX_2].&&
+        \end{flalign*}
+        Since $AX_1 = X_1B$, we have
+        \begin{flalign*}
+            \quad AX = [X_1B | AX_2].&&
+        \end{flalign*}
+        But $AX_2 \in sp\{X_1, X_2\}$, so $\exists C,D$ such that
+        \begin{flalign*}
+            \quad AX_2 = X_1C + X_2D.&&
+        \end{flalign*}
+
+        Thus
+        \begin{flalign*}
+            \quad AX = [X_1B | X_1C + X_2D] = [X_1 | X_2]\matr{B & C \\ 0 & D}.&&
+        \end{flalign*}
+        Hence
+        \begin{flalign*}
+            \quad X^{-1}AX = \matr{B & C \\ 0 & D}.&&
+        \end{flalign*}
+        \begin{remark}
+            Above we showed that if $\{\vx_1, \dots, \vx_k\}$ spans an invariant subspace,
+            then $X^{-1}AX$ is similar to $A$ and it contains a block of size $(n-k)\times(n-k)$ of zeros.  
+
+            It follows that if another subspace $S_2 = sp\{\vx_{k+1}, \dots, \vx_n\}$ is also invariant under $A$,
+            then $AX_2 = X_2D$ and it follows that
+            \begin{flalign*}
+                \quad X^{-1}AX = \matr{B & 0 \\ 0 & D},&&
+            \end{flalign*}
+            which we call a \textbf{block diagonal} matrix. This is our aim.
+        \end{remark}
+
+        \begin{example}\label{ex:jcf_example1}
+            Let 
+            \begin{flalign*}
+                \quad A = \matr{
+                    2 & 0 & 0 & 1 \\
+                    0 & 0 & 1 & 2 \\
+                    2 & 3 & 2 & 2 \\
+                    0 & 0 & 0 & 0
+                }, \qquad
+                S := sp\left\{
+                    \matr{0\\1\\0\\0},~
+                    \matr{0\\0\\1\\0}
+                \right\}.&&
+            \end{flalign*}
+            Observe: $S$ is invariant under $A$. Indeed,
+            \begin{flalign*}
+                \quad A\vx_1 = \matr{0\\0\\2\\0} = 2\vx_2 \in S, 
+                \qquad A\vx_2 = \matr{0\\1\\2\\0} = \vx_1 + 2\vx_2 \in S.&&
+            \end{flalign*}
+            Thus $AX_1 = X_1B$ where $X_1 = [\vx_1 | \vx_2]$ and
+            \begin{flalign*}
+                \quad X^{-1}AX = \matr{1 & 1 \\ 1 & 2}.&&
+            \end{flalign*}
+
+            If we extend our basis $\{\vx_1,\vx_2\}$ to $\{\vx_1,\vx_2,\vx_3,\vx_4\}$, we then obtain
+            \begin{flalign*}
+                \quad X^{-1}AX = 
+                \matr{
+                    1 & 1 & 2 & 0 \\
+                    1 & 2 & -2 & 2 \\
+                    0 & 0 & 2 & -1 \\
+                    0 & 0 & 1 & -1
+                },&&
+            \end{flalign*}
+            where in block form
+            \begin{flalign*}
+                \quad C = \matr{2 & 0 \\ -2 & -2}, 
+                \qquad D = \matr{2 & -1 \\ 1 & -1}.&&
+            \end{flalign*}
+
+            In terms of prior notation, $AX_2 = X_1C + X_2D$.  
+            If instead we let $\vx_3 = \matr{0\\1\\0\\1},~\vx_4 = \matr{0\\0\\1\\0}$, then $C=0$, $D=I$, 
+            and $T = sp\{\vx_3,\vx_4\}$ is invariant under $A$.  
+            Thus
+            \begin{flalign*}
+                \quad A X = X D, \quad T \text{ invariant under } A.&&
+            \end{flalign*}
+        \end{example}
+
+        % ------------------ PAGE 41 ------------------
+        \subsection{Block Diagonalization and Invariant Subspaces}
+
+            \subsubsection*{Problem}
+            Given $A \in F^{n \times n}$, we seek $X \in F^{n \times n}$ such that 
+            \[
+                J = X^{-1}AX
+            \]
+            where $J$ is similar to $A$ and block diagonal.
+            \red{The key is constructing $X = [X_1 | X_2]$ such that the columns of 
+            $X_1$ and $X_2$ span two invariant subspaces.}
+
+            \begin{definition}
+                Let $V$ be a vector space and let $S, T$ be subspaces of $V$.  
+                We say $V$ is a \emph{direct sum} of $S$ and $T$ if 
+                \[
+                    \forall v \in V, \ \exists! \ s \in S, t \in T \ \text{ such that } v = s + t.
+                \]
+                More generally, if $S_1, \dots, S_k$ are subspaces of $V$, we say
+                \[
+                    V \text{ is a direct sum of } S_1, \dots, S_k 
+                    \iff 
+                    \forall v \in V, \ \exists! \ s_i \in S_i, \ i=1,\dots,k \text{ such that } v = \sum_{i=1}^k s_i.
+                \]
+            \end{definition}
+
+            We now consider subspaces $S_1, \dots, S_k$ whose direct sum is $F^n$.  
+            We also require each subspace $S_i$ to be invariant under $A \in F^{n \times n}$.
+
+            Let $m_i := \dim(S_i)$ and let $X_i \in F^{n \times m_i}$ be defined so that its columns form a basis for $S_i$.  
+            Since $S_i$ is invariant under $A$, by construction of $X_i$, 
+            \[
+                \exists \ B_i \in F^{m_i \times m_i} \ \text{ such that } \ AX_i = X_i B_i.
+            \]
+
+            Thus, letting $X = [X_1 | \cdots | X_k]$, we have
+            \begin{flalign*}
+                AX &= [AX_1 | \cdots | AX_k] 
+                    = [X_1B_1 | \cdots | X_kB_k] 
+                    = X \begin{bmatrix}
+                        B_1 &   &   &   \\
+                            & B_2 &   &   \\
+                            &   & \ddots &   \\
+                            &   &   & B_k
+                    \end{bmatrix}.
+            \end{flalign*}
+
+            Since $X$ is invertible, it follows that
+            \[
+                J = X^{-1}AX
+            \]
+            is block diagonal.  
+            \red{If $F$ is algebraically closed, we will show that the invariant subspaces are generalized eigenspaces.}
+
+            \begin{theorem}
+                Let $V$ be a finite-dimensional vector space over a field $F$, and let 
+                $S_1, \dots, S_k$ be subspaces of $V$. Then $V$ is the direct sum 
+                \[
+                    V = S_1 \oplus \cdots \oplus S_k
+                \]
+                if and only if the following three conditions hold:
+                \begin{enumerate}
+                    \item $V = S_1 + \cdots + S_k$,
+                    \item If $s_i \in S_i$ and $\sum_{i=1}^k s_i = 0$, then $s_1 = \cdots = s_k = 0$,
+                    \item $\dim(V) = \sum_{i=1}^k \dim(S_i)$.
+                \end{enumerate}
+                Conversely, if any two of the three conditions hold, then $V$ is a direct sum 
+                of $S_1, \dots, S_k$, and the third condition follows automatically.
+            \end{theorem}
+
+            \red{When $k = 2$: condition (2) $\iff S_1 \cap S_2 = \{0\}$.}
+
+            \begin{remark}
+                Suppose $A \in F^{n \times n}$ is diagonalizable.  
+                Let $\lambda_1, \dots, \lambda_k$ be the distinct eigenvalues of $A$.  
+                Define $m_i = \dim(E_{\lambda_i}(A))$ and choose bases 
+                \[
+                    X_i = \{x_1^{(i)}, \dots, x_{m_i}^{(i)}\}
+                \]
+                for each eigenspace $E_{\lambda_i}(A)$, $i=1, \dots, k$.
+                Since $A$ is diagonalizable, the set
+                \[
+                    \{x_1^{(1)}, \dots, x_{m_1}^{(1)}, \dots, x_1^{(k)}, \dots, x_{m_k}^{(k)}\}
+                \]
+                must form a basis of $F^n$.
+            \end{remark}
+
+            \begin{proposition}
+                It follows that 
+                \[
+                    F^n = E_{\lambda_1}(A) \oplus \cdots \oplus E_{\lambda_k}(A),
+                \]
+                where each eigenspace $E_{\lambda_i}(A)$ is invariant under $A$.
+            \end{proposition}
+
+            Let $X_i := [x_1^{(i)} | \cdots | x_{m_i}^{(i)}]$ for $i=1,\dots,k$, and let
+            \[
+                X := [X_1 | \cdots | X_k].
+            \]
+            Then the columns of $X$ are eigenvectors of $A$ corresponding to $\lambda_i$, so
+            \[
+                AX_i = X_i (\lambda_i I) \quad \implies \quad AX = X \, \mathrm{diag}(\lambda_1 I_{m_1}, \dots, \lambda_k I_{m_k}).
+            \]
+            Hence
+            \[
+                X^{-1}AX = \begin{bmatrix}
+                    \lambda_1 I_{m_1} &   &        &   \\
+                                    & \lambda_2 I_{m_2} &   &   \\
+                                    &   & \ddots &   \\
+                                    &   &        & \lambda_k I_{m_k}
+                \end{bmatrix}.
+            \]
+
+            \red{This is the ``best case'' scenario: $A$ is diagonalizable, so $F^n$ has a basis given by the direct sum of its eigenspaces.}
+
+
+            \begin{remark}
+                Let us focus on a single eigenvalue, say $\lambda_1$ (since our reasoning
+                applies to any eigenvalue, we may do so without loss of generality).
+
+                Define
+                \[
+                    N := E_{\lambda_1}(A) = \mathcal{N}(A - \lambda_1 I), 
+                    \qquad
+                    R := E_{\lambda_2}(A) \oplus \cdots \oplus E_{\lambda_k}(A).
+                \]
+                Then $N$ and $R$ are invariant under $A$, and if $A \in F^{n \times n}$ is 
+                diagonalizable, we have
+                \[
+                    F^n = N \oplus R.
+                \]
+
+                \red{This follows from the definition of $N$ and $R$, and implies condition (2) 
+                of the direct sum theorem, suggesting a necessary condition for diagonalization.}
+            \end{remark}
+
+            \begin{theorem}
+                Let $A \in F^{n \times n}$ and let $N := \nullsp(A)$.  
+                If there exists a subspace $R \subset F^n$ such that
+                \begin{enumerate}
+                    \item $R$ is invariant under $A$, and
+                    \item $F^n = N \oplus R$,
+                \end{enumerate}
+                then $R = \col(A)$.
+            \end{theorem}
+
+            \begin{proof}
+                Let $k = \dim(N)$. Then $\dim(R) = n-k$ since 
+                $\dim(N) + \dim(R) = \dim(F^n) = n$.
+
+                By definition, $\col(A) = \{ y \in F^n \mid \exists x \in F^n : Ax = y \}$.
+                Let $y \in \col(A)$, so $\exists x \in F^n$ such that $Ax = y$.
+                Write $x = n + r$ with $n \in N$, $r \in R$ (since $F^n = N \oplus R$).
+                Then
+                \[
+                    Ax = A(n+r) = An + Ar = Ar
+                \]
+                because $An = 0$ for $n \in N$.  
+                Thus $y = Ar \in \col(A) \cap R$.
+
+                Since $R$ is invariant under $A$, we have $Ar \in R$, hence $y \in R$.
+                Therefore $\col(A) \subseteq R$.  
+
+                But $\dim(\col(A)) = n-k = \dim(R)$, so it follows that
+                \[
+                    \col(A) = R.
+                \]
+            \end{proof}
+
+            \begin{remark}
+                It follows that $\col(A)$ is always invariant under $A$.
+            \end{remark}
+
+            \begin{corollary}
+                Let $A \in F^{n \times n}$ and $N := \nullsp(A)$.  
+                Then there exists a subspace $R \subset F^n$ such that
+                \[
+                    F^n = N \oplus R
+                    \quad \text{and} \quad
+                    R \text{ is invariant under } A
+                \]
+                if and only if
+                \[
+                    N \cap \col(A) = \{0\}.
+                \]
+            \end{corollary}
+
+            \begin{example}
+                Let 
+                \[
+                    A := \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}.
+                \]
+                Then the spectrum is $\sigma(A) = \{1\}$, i.e., $\lambda = 1$, where 
+                \[
+                    \geom(\lambda) = 1 < 2 = \alge(\lambda).
+                \]
+                Furthermore,
+                \[
+                    E_{\lambda}(A) = \N((\lambda I - A)) = \N((A - I)) 
+                    = \{ x \in \R^2 \mid (A-I)x = 0 \}.
+                \]
+                Computing,
+                \[
+                    (A-I)x = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix} 
+                    \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} 
+                    = \begin{bmatrix} x_2 \\ 0 \end{bmatrix}.
+                \]
+                Thus $x_2 = 0$, and $x_1$ is free, so
+                \[
+                    E_{\lambda}(A) = sp\!\left\{ \begin{bmatrix}1\\0\end{bmatrix} \right\} 
+                    = \N(A-I).
+                \]
+                Note $A = [a_1 \;\; a_2]$, and
+                \[
+                    \begin{bmatrix}1\\0\end{bmatrix} = 1 \cdot a_1 + 0 \cdot a_2 \in \col(A).
+                \]
+                But $A-I = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$, so
+                \[
+                    \col(A-I) = sp\!\left\{ \begin{bmatrix}1\\0\end{bmatrix} \right\}.
+                \]
+                Thus the condition
+                \[
+                    \N(A) \cap \R = \N(A) \cap \col(A) = \{0\}
+                \]
+                fails, since
+                \[
+                    \N(A-I) \cap \col(A-I) = sp\!\left\{ \begin{bmatrix}1\\0\end{bmatrix} \right\} \neq \{0\}.
+                \]
+                Therefore, $\R^2 \neq \N(A-I) \oplus \col(A-I)$, and hence $A$ is not diagonalizable.
+            \end{example}
+
+            \begin{remark}
+                Recall, if $\N(A-\lambda I) \cap \col(A-\lambda I) \neq \{0\}$, then $A$ is not diagonalizable.  
+                In this case there is no basis with respect to which $A$ is block diagonal.
+            \end{remark}
+
+            $A$ is diagonalizable $\iff \lambda \in F$ is an eigenvalue and  
+            $\exists$ a subspace $R$ invariant under $A-\lambda I$ such that 
+            \[
+                F^n = \N(A-\lambda I) \oplus R.
+            \]
+
+            If $\N((A-\lambda I)^2) \neq \N(A-\lambda I)$, then $A$ is not diagonalizable.  
+            In general,
+            \[
+                E_{\lambda}(A) = \N(A-\lambda I) \subset \N\big((A-\lambda I)^k\big), \quad \forall k \geq 1.
+            \]
+            For an appropriate $k$, we call $\N((A-\lambda I)^k)$ the \emph{generalized eigenspace}.\
+
+            We a.t.s if 
+            \[
+                p_A(r) = \prod_{i=1}^k (r-\lambda_i)^{m_i},
+            \]
+            then 
+            \[
+                F^n = \bigoplus_{i=1}^k G_{\lambda_i}(A),
+            \]
+            the direct sum of generalized eigenspaces, each invariant under $A$.  
+            Therefore $A$ is similar to a block diagonal matrix $J$.  
+            If $F$ is algebraically closed (e.g., $F=\C$), such a factorization always exists.
+
+            \begin{lemma}
+                Let $A \in F^{n \times n}$ have block form
+                \[
+                    A = \begin{bmatrix} B & C \\ 0 & D \end{bmatrix}, 
+                    \quad B \in F^{k \times k},\; C \in F^{k \times (n-k)},\; D \in F^{(n-k)\times (n-k)}.
+                \]
+                Then
+                \[
+                    p_A(r) = p_B(r)\, p_D(r).
+                \]
+            \end{lemma}
+
+            \begin{theorem}
+                Let $\lambda \in F$ be an eigenvalue of $A \in F^{n \times n}$.  
+                Suppose $\N((A-\lambda I)^2) = \N(A-\lambda I)$. Then
+                \[
+                    \geom(\lambda) = \alge(\lambda).
+                \]
+            \end{theorem}
+
+            \begin{corollary}
+                If $A \in F^{n \times n}$ and for each eigenvalue $\lambda$,
+                \[
+                    \N((A-\lambda I)^2) = \N(A-\lambda I),
+                \]
+                then $A$ is diagonalizable.
+            \end{corollary}
+
+            \begin{remark}
+                Conversely, if $\N((A-\lambda I)^2) \neq \N(A-\lambda I)$, then $\geom(\lambda) < \alge(\lambda)$,  
+                so $A$ is not diagonalizable.
+            \end{remark}
+
+            \begin{definition}[Generalized eigenspace]
+                Let $\lambda \in F$ be an eigenvalue with $\alge(\lambda) = m$.  
+                There exists a smallest $k \in \N$ such that
+                \[
+                    \N((A-\lambda I)^{k+1}) = \N((A-\lambda I)^k).
+                \]
+                Define the \emph{generalized eigenspace} of $A$ corresponding to $\lambda$ as
+                \[
+                    G_{\lambda}(A) := \N\big((A-\lambda I)^k\big).
+                \]
+                Elements of $G_{\lambda}(A)$ are called \emph{generalized eigenvectors}.
+            \end{definition}
+
+            \begin{theorem}[Main Result]
+                Let $A \in F^{n \times n}$, and let 
+                \[
+                    p_A(r) = \prod_{i=1}^k (r-\lambda_i)^{m_i},
+                \]
+                where $\lambda_1, \dots, \lambda_k \in F$ are distinct eigenvalues of $A$.  
+                Then
+                \[
+                    F^n = G_{\lambda_1}(A) \oplus G_{\lambda_2}(A) \oplus \cdots \oplus G_{\lambda_k}(A).
+                \]
+            \end{theorem}
+        \medskip
+    \medskip
 \newpage
-
-
-
-
 
 
 
@@ -1730,15 +3173,174 @@
 
     \subsection{Norms and Inner-Products}\label{sec:orth:norms_and_innerprods}
 
-    \subsection{Orthogonality}\label{sec:orth:def}
+        \begin{definition}
+            Let $V$ be a vector space over a field $F$.  
+            A \textbf{norm} on $V$ is a real-valued function $\|\cdot\| : V \to \mathbb{R}$ satisfying:
+            \begin{enumerate}
+                \item (positive-definite) $\|u\| \geq 0, \ \forall u \in V$, and $\|u\|=0 \iff u=0$.
+                \item (absolute homogeneity) $\|\alpha u\| = |\alpha| \|u\|, \ \forall u \in V, \ \alpha \in F$.
+                \item (triangle inequality) $\|u+v\| \leq \|u\| + \|v\|, \ \forall u,v \in V$.
+            \end{enumerate}
+        \end{definition}
 
-        \begin{remark}\red{
-            Material follows \cref{sec:orth:adjoint} in the textbook, but
-            we present a disscussion of orthoganility first to simplify our
-            arguments to follow.
-        }\end{remark}\ 
+        \begin{remark}
+            Properties of norms are motivated by the notion of measuring length.  
+            The ordered pair $(V,\|\cdot\|)$ is called a \textbf{normed vector space}.  
+            A norm induces a metric $d$ on $V$ given by
+            \[
+                d(x,y) = \|x-y\|, \quad \forall x,y \in V.
+            \]
+        \end{remark}
+
+        \begin{example}
+            Consider $V = \mathbb{R}^2$. The inequality states that the length of any side of a triangle is at most the sum of the lengths of the other two.  
+            In $\mathbb{R}^n$, the standard norm is the Euclidean norm:
+            \[
+                \|x\|_2 = \left(\sum_{i=1}^n x_i^2\right)^{1/2}.
+            \]
+            This makes $(\mathbb{R}^n, \|\cdot\|_2)$ into a special normed space called a \textbf{Hilbert space}, since
+            \[
+                \|x\|_2 = \sqrt{\langle x,x\rangle}.
+            \]
+        \end{example}
+
+        \begin{definition}
+            Let $V$ be a vector space over $\mathbb{R}$.  
+            An \textbf{inner product} on $V$ is a map $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{R}$ satisfying:
+            \begin{enumerate}
+                \item (symmetric) $\langle u,v\rangle = \langle v,u\rangle$.
+                \item (bilinear) $\langle \alpha u + \beta v, w\rangle = \alpha \langle u,w\rangle + \beta \langle v,w\rangle$.
+                \item (positive-definite) $\langle u,u\rangle \geq 0$, and $\langle u,u\rangle=0 \iff u=0$.
+            \end{enumerate}
+        \end{definition}
+
+        \begin{remark}
+            An inner product is a symmetric, bilinear, positive-definite form.  
+            It induces a norm via $\|u\| = \sqrt{\langle u,u\rangle}$.
+        \end{remark}
+
+        \begin{theorem}[Cauchy–Schwarz Inequality]
+            Let $(V,\langle\cdot,\cdot\rangle)$ be an inner-product space over $\mathbb{R}$. Then
+            \[
+                |\langle u,v\rangle| \leq \sqrt{\langle u,u\rangle} \sqrt{\langle v,v\rangle}, 
+                \quad \forall u,v \in V.
+            \]
+        \end{theorem}
+
+        \begin{proof}
+            WLOG assume $u,v \neq 0$.  
+            Choose $\alpha \in \mathbb{R}$ so that $\langle u-\alpha v, u-\alpha v\rangle \geq 0$. Expanding yields:
+            \[
+                \langle u,u\rangle - 2\alpha \langle u,v\rangle + \alpha^2 \langle v,v\rangle \geq 0.
+            \]
+            This quadratic in $\alpha$ has discriminant
+            \[
+                (2\langle u,v\rangle)^2 - 4\langle u,u\rangle\langle v,v\rangle \leq 0,
+            \]
+            hence
+            \[
+                |\langle u,v\rangle|^2 \leq \langle u,u\rangle \langle v,v\rangle.
+            \]
+        \end{proof}
+
+        \begin{lemma}
+            In an inner product space $(V,\langle\cdot,\cdot\rangle)$, if $u=0$ or $v=0$, then $\langle u,v\rangle = 0$.
+        \end{lemma}
+
+        \begin{remark}
+            Thus every inner product induces a norm on $V$ via $\|u\| = \sqrt{\langle u,u\rangle}$.
+        \end{remark}
+
+        \subsection{Examples of Inner Products and Norms}
+
+        \begin{enumerate}
+            \item On $\mathbb{R}^n$, the standard inner product is
+            \[
+                \langle x,y\rangle = \sum_{i=1}^n x_i y_i.
+            \]
+            The corresponding norm is
+            \[
+                \|x\|_2 = \sqrt{\langle x,x\rangle}.
+            \]
+            \item The $\ell^p$-norm on $\mathbb{R}^n$ is
+            \[
+                \|x\|_p = \left(\sum_{i=1}^n |x_i|^p \right)^{1/p}, \quad p \geq 1.
+            \]
+            Note: only $p=2$ corresponds to an inner product norm.
+            \item On $C[a,b]$, define the $L^2$ inner product
+            \[
+                \langle f,g\rangle = \int_a^b f(x)g(x)\, dx.
+            \]
+            The induced norm is
+            \[
+                \|f\|_{L^2} = \left( \int_a^b |f(x)|^2 \, dx \right)^{1/2}.
+            \]
+        \end{enumerate}
+
+        \subsection{The Adjoint Operator}
+
+        \begin{definition}
+            Given $A \in \mathbb{R}^{m\times n}$, define $T:\mathbb{R}^n \to \mathbb{R}^m$ by $T(x)=Ax$.  
+            The adjoint operator $T^*$ is defined by
+            \[
+                \langle T(x), y\rangle = \langle x, T^*(y)\rangle, \quad \forall x \in \mathbb{R}^n, y \in \mathbb{R}^m.
+            \]
+        \end{definition}
+
+        \begin{definition}
+            Let $(V,\langle\cdot,\cdot\rangle)$ be an inner product space with basis $B=\{u_1,\dots,u_n\}$.  
+            The \textbf{Gram matrix} $G$ relative to $B$ is
+            \[
+                G = \big( \langle u_i,u_j\rangle \big)_{i,j=1}^n.
+            \]
+        \end{definition}
+
+        \begin{theorem}
+            Let $G$ be the Gram matrix relative to a basis $B$ of $V$. Then $G$ is nonsingular.
+        \end{theorem}
+
+        \begin{proof}
+            If $x \in \mathbb{R}^n$ satisfies $Gx=0$, then
+            \[
+                \langle \sum_i x_i u_i, \sum_j x_j u_j \rangle = 0 \implies \sum_i x_i u_i = 0.
+            \]
+            Since $\{u_i\}$ is a basis, all $x_i=0$, hence $x=0$.  
+            Therefore $G$ is invertible.
+        \end{proof}
+
+        \begin{theorem}
+            Let $X,U$ be finite-dimensional inner product spaces over $\mathbb{R}$.  
+            If $T:X \to U$ is linear, then there exists a unique linear map $S:U \to X$ such that
+            \[
+                \langle T(x), u\rangle = \langle x, S(u)\rangle, \quad \forall x\in X, u\in U.
+            \]
+            That map $S$ is the adjoint $T^*$.
+        \end{theorem}
+
+        \begin{remark}
+            Recall the definition of the Gram matrix $G$ relative to a basis $B=\{u_1,\dots,u_n\}$:
+            \[
+                G = \big( \langle u_i,u_j\rangle \big)_{i,j=1}^n.
+            \]
+            The Gram matrix plays a central role in the study of inner product spaces, and ensures that the coordinate representation of vectors respects the geometry induced by the inner product.  
+            (See Wikipedia for additional properties and examples.)
+        \end{remark}
+
+        \begin{remark}
+            A crucial result is that the adjoint operator always exists and is unique:
+            \[
+                \forall \, T:X \to U \ \text{linear}, \quad \exists ! \, T^*:U \to X 
+                \quad \text{such that} \quad 
+                \langle T(x), u\rangle = \langle x, T^*(u)\rangle.
+            \]
+            This guarantees that every linear operator between finite-dimensional inner product spaces has a well-defined adjoint.
+        \end{remark}
         
     \medskip
+
+
+    
+
 
     \subsection{Adjoint Linear Operator}\label{sec:orth:adjoint}
 
